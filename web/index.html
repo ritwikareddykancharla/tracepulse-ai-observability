@@ -89,7 +89,7 @@
     /* App Layout */
     .shell {
       display: grid;
-      grid-template-columns: 224px 1fr;
+      grid-template-columns: 272px 1fr;
       grid-template-rows: 48px 1fr;
       height: 100vh;
       width: 100vw;
@@ -213,49 +213,126 @@
       background: var(--bg-1);
     }
 
-    /* Sidebar Navigation */
+    /* Rich Full-Index Sidebar Navigation */
     .sidebar {
       background: var(--bg-1);
       border-right: 1px solid var(--border);
-      padding: 14px 10px;
+      padding: 10px 10px 14px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 10px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .sidebar::-webkit-scrollbar { width: 5px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    .side-top-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: sticky;
+      top: 0;
+      background: var(--bg-1);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      z-index: 5;
+    }
+    .side-search {
+      height: 29px;
+      padding: 0 9px;
+      font-size: 11.5px;
+      border-radius: 6px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      color: var(--ink-1);
+    }
+    .side-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .side-mode-switch button {
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .side-mode-switch button.active {
+      background: var(--bg-3);
+      color: var(--ink-1);
+      font-weight: 600;
+    }
+
+    .nav-group {
+      margin-bottom: 4px;
     }
     .nav-section-title {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--ink-3);
-      padding: 4px 10px 8px;
+      padding: 6px 8px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
     .nav-item {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 7.5px 10px;
-      margin-bottom: 2px;
-      border-radius: 6px;
+      gap: 6px;
+      padding: 5.5px 8px;
+      margin-bottom: 1px;
+      border-radius: 5px;
       border: none;
       background: transparent;
       color: var(--ink-2);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.16s var(--ease-out);
+      text-align: left;
+      transition: background 0.14s, color 0.14s;
+    }
+    .nav-item.sub-item {
+      padding-left: 22px;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      position: relative;
+    }
+    .nav-item.sub-item::before {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
     }
     .nav-item-left {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 7px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .nav-item svg {
-      width: 15px;
-      height: 15px;
-      opacity: 0.7;
-      transition: opacity 0.16s, color 0.16s;
+      width: 13.5px;
+      height: 13.5px;
+      flex-shrink: 0;
+      opacity: 0.72;
     }
     .nav-item:hover {
       background: var(--bg-hover);
@@ -265,30 +342,82 @@
       background: var(--bg-3);
       color: var(--ink-1);
       font-weight: 600;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+      box-shadow: inset 2px 0 0 var(--indigo);
     }
     .nav-item.active svg {
       opacity: 1;
       color: var(--indigo);
     }
+    .nav-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--ink-3);
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      padding: 0.5px 5px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .nav-pill.ok { color: var(--emerald); border-color: rgba(16,185,129,0.25); }
+    .nav-pill.warn { color: var(--amber); border-color: rgba(245,158,11,0.25); }
+    .nav-pill.err { color: var(--rose); border-color: rgba(239,68,68,0.25); }
+
+    @keyframes panelHighlight {
+      0% { box-shadow: 0 0 0 2px var(--indigo), var(--card-shadow); }
+      100% { box-shadow: var(--card-shadow); }
+    }
+    .focus-pulse {
+      animation: panelHighlight 1.3s ease-out;
+    }
+
+    .stage.all-views-mode .view {
+      display: block;
+      margin-bottom: 36px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .stage.all-views-mode .view:last-child {
+      border-bottom: none;
+    }
 
     .sidebar-meta {
-      padding: 12px;
+      padding: 10px;
       border-radius: 8px;
       background: var(--bg-2);
       border: 1px solid var(--border);
-      font-size: 11.5px;
+      font-size: 11px;
+      margin-top: auto;
     }
     .sidebar-meta-row {
       display: flex;
       justify-content: space-between;
-      padding: 2.5px 0;
+      padding: 2px 0;
       color: var(--ink-2);
     }
     .sidebar-meta-row span:last-child {
       color: var(--ink-1);
       font-weight: 500;
     }
+    .side-links {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .side-links a {
+      flex: 1;
+      text-align: center;
+      padding: 4px 6px;
+      border-radius: 5px;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+      font-size: 10.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .side-links a:hover { color: var(--ink-1); border-color: var(--border-strong); }
 
     /* Main Content Stage */
     .stage {
@@ -832,9 +961,11 @@
     }
     .modal-item:hover { background: var(--bg-3); }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1100px) {
       .metric-strip { grid-template-columns: repeat(2, 1fr); }
       .split-2, .split-equal, .split-3, .wf-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
       .shell { grid-template-columns: 1fr; }
       .sidebar { display: none; }
     }
@@ -875,65 +1006,177 @@
       </div>
     </header>
 
-    <!-- Left Rail -->
-    <aside class="sidebar">
-      <div>
-        <div class="nav-section-title">Platform</div>
-        <button class="nav-item active" data-tab="pipeline" onclick="switchTab('pipeline')">
-          <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            <span>Telemetry Pipeline</span>
-          </span>
-          <span class="kbd">1</span>
-        </button>
-        <button class="nav-item" data-tab="waterfall" onclick="switchTab('waterfall')">
-          <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="15" y2="6"/><line x1="7" y1="12" x2="21" y2="12"/><line x1="5" y1="18" x2="17" y2="18"/></svg>
-            <span>Trace Waterfall</span>
-          </span>
-          <span class="kbd">2</span>
-        </button>
-        <button class="nav-item" data-tab="replay" onclick="switchTab('replay')">
-          <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-            <span>Trajectory Replay</span>
-          </span>
-          <span class="kbd">3</span>
-        </button>
-        <button class="nav-item" data-tab="judge" onclick="switchTab('judge')">
-          <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 9l9-4 9 4M5 9l-2 6h6l-2-6M19 9l-2 6h6l-2-6"/></svg>
-            <span>Judge &amp; Reflector</span>
-          </span>
-          <span class="kbd">4</span>
-        </button>
-        <button class="nav-item" data-tab="drift" onclick="switchTab('drift')">
-          <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-7"/></svg>
-            <span>Drift &amp; Gateway</span>
-          </span>
-          <span class="kbd">5</span>
-        </button>
-        <button class="nav-item" data-tab="rfc" onclick="switchTab('rfc')">
-          <span class="nav-item-left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 9h6"/></svg>
-            <span>Architecture &amp; Scale</span>
-          </span>
-          <span class="kbd">6</span>
-        </button>
+    <!-- Full-Index Hierarchical Sidebar -->
+    <aside class="sidebar" id="appSidebar">
+      <div class="side-top-controls">
+        <input type="text" class="side-search" id="sideFilterInput" placeholder="Filter 22 modules, traces, suites…" oninput="filterSidebar(this.value)" />
+        <div class="side-mode-switch" title="View all 6 planes stacked on one scrollable canvas or focus one plane at a time">
+          <button type="button" id="modeBtnAll" class="active" onclick="setLayoutMode('all')">All Planes (Scroll)</button>
+          <button type="button" id="modeBtnSingle" onclick="setLayoutMode('single')">Focused Tab</button>
+        </div>
+      </div>
+
+      <div id="sidebarTree">
+        <!-- 01 Ingestion & Backpressure -->
+        <div class="nav-group">
+          <div class="nav-section-title"><span>01 · Telemetry &amp; Ingest</span><span>1</span></div>
+          <button class="nav-item active" data-tab="pipeline" data-target="sec-topology" onclick="navJump('pipeline','sec-topology',this)">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <span>Live Ring &amp; Tail Topology</span>
+            </span>
+            <span class="nav-pill ok" id="navPillP99">0.15ms</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="pipeline" data-target="sec-topology" onclick="navJump('pipeline','sec-topology',this);toggleOutage()">
+            <span class="nav-item-left"><span>503 Outage Circuit Sim</span></span>
+            <span class="nav-pill" id="navPillBreaker">Closed</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="pipeline" data-target="sec-scrubber" onclick="navJump('pipeline','sec-scrubber',this)">
+            <span class="nav-item-left"><span>VPC PII &amp; Entropy Scrub</span></span>
+            <span class="nav-pill">H&gt;4.5</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="pipeline" data-target="sec-corpus" onclick="navJump('pipeline','sec-corpus',this)">
+            <span class="nav-item-left"><span>Exgentic 6-Suite Rollup</span></span>
+            <span class="nav-pill" id="navPillRuns">10,056</span>
+          </button>
+        </div>
+
+        <!-- 02 OTel Trace Waterfall -->
+        <div class="nav-group">
+          <div class="nav-section-title"><span>02 · Trace Waterfall</span><span>2</span></div>
+          <button class="nav-item" data-tab="waterfall" data-target="view-waterfall" onclick="navJump('waterfall','view-waterfall',this);filterTraces('all')">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="15" y2="6"/><line x1="7" y1="12" x2="21" y2="12"/><line x1="5" y1="18" x2="17" y2="18"/></svg>
+              <span>Span Gantt Timeline</span>
+            </span>
+            <span class="nav-pill" id="navPillTraces">36</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="waterfall" data-target="view-waterfall" onclick="navJump('waterfall','view-waterfall',this);filterTraces('error')">
+            <span class="nav-item-left"><span class="dot-sm" style="background:var(--rose)"></span><span>Error Traces (100% Kept)</span></span>
+            <span class="nav-pill err" id="navPillErrTraces">Err</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="waterfall" data-target="view-waterfall" onclick="navJump('waterfall','view-waterfall',this);filterTraces('loop')">
+            <span class="nav-item-left"><span class="dot-sm" style="background:var(--amber)"></span><span>Loop Aborts (≥3x Retry)</span></span>
+            <span class="nav-pill warn" id="navPillLoopTraces">Loop</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="waterfall" data-target="view-waterfall" onclick="navJump('waterfall','view-waterfall',this);filterTraces('swebench')">
+            <span class="nav-item-left"><span>SWE-bench &amp; AppWorld</span></span>
+            <span class="nav-pill">Code</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="waterfall" data-target="wfSpanInspector" onclick="navJump('waterfall','wfSpanInspector',this)">
+            <span class="nav-item-left"><span>SHA-256 Cold Payload Blob</span></span>
+            <span class="nav-pill">gzip</span>
+          </button>
+        </div>
+
+        <!-- 03 Trajectory Replay -->
+        <div class="nav-group">
+          <div class="nav-section-title"><span>03 · CI Trajectory Replay</span><span>3</span></div>
+          <button class="nav-item" data-tab="replay" data-target="sec-replay-gate" onclick="navJump('replay','sec-replay-gate',this)">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              <span>Mock-MCP Sequence Diff</span>
+            </span>
+            <span class="nav-pill ok">$0 CI</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="replay" data-target="sec-replay-gate" onclick="navJump('replay','sec-replay-gate',this);runMutation('schema_violation')">
+            <span class="nav-item-left"><span>Schema Hallucination Sim</span></span>
+            <span class="nav-pill err">Diff</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="replay" data-target="sec-replay-gate" onclick="navJump('replay','sec-replay-gate',this);runMutation('step_inflation')">
+            <span class="nav-item-left"><span>+3 Step Bloat Sim</span></span>
+            <span class="nav-pill warn">+3</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="replay" data-target="sec-clusters" onclick="navJump('replay','sec-clusters',this)">
+            <span class="nav-item-left"><span>2D Failure Cluster Map</span></span>
+            <span class="nav-pill">28 pts</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="replay" data-target="sec-pr-report" onclick="navJump('replay','sec-pr-report',this)">
+            <span class="nav-item-left"><span>GitHub Actions PR Table</span></span>
+            <span class="nav-pill">MD</span>
+          </button>
+        </div>
+
+        <!-- 04 Judge & Reflector -->
+        <div class="nav-group">
+          <div class="nav-section-title"><span>04 · Judge &amp; Reflector</span><span>4</span></div>
+          <button class="nav-item" data-tab="judge" data-target="sec-ablation" onclick="navJump('judge','sec-ablation',this)">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 9l9-4 9 4M5 9l-2 6h6l-2-6M19 9l-2 6h6l-2-6"/></svg>
+              <span>3-Way Kappa Ablation</span>
+            </span>
+            <span class="nav-pill ok" id="navPillKappa">0.90κ</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="judge" data-target="sec-ablation" onclick="navJump('judge','sec-ablation',this);pickRubric(2)">
+            <span class="nav-item-left"><span>Rubric Lineage (v1 → v3)</span></span>
+            <span class="nav-pill">v3.0</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="judge" data-target="sec-bedrock-live" onclick="navJump('judge','sec-bedrock-live',this)">
+            <span class="nav-item-left"><span>Live Bedrock Converse</span></span>
+            <span class="nav-pill ok">Nova</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="judge" data-target="sec-hitl" onclick="navJump('judge','sec-hitl',this)">
+            <span class="nav-item-left"><span>Weekly 2% HITL Queue</span></span>
+            <span class="nav-pill warn" id="navPillHitl">Audit</span>
+          </button>
+        </div>
+
+        <!-- 05 Drift & Shadow Gateway -->
+        <div class="nav-group">
+          <div class="nav-section-title"><span>05 · Drift &amp; Gateway</span><span>5</span></div>
+          <button class="nav-item" data-tab="drift" data-target="sec-drift-charts" onclick="navJump('drift','sec-drift-charts',this)">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-7"/></svg>
+              <span>PSI · KS · ECE Curves</span>
+            </span>
+            <span class="nav-pill warn">Shift</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="drift" data-target="sec-shadow-eval" onclick="navJump('drift','sec-shadow-eval',this)">
+            <span class="nav-item-left"><span>5% Async Shadow Eval</span></span>
+            <span class="nav-pill">80%</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="drift" data-target="sec-vpc-proxy" onclick="navJump('drift','sec-vpc-proxy',this)">
+            <span class="nav-item-left"><span>VPC Proxy &amp; Team Caps</span></span>
+            <span class="nav-pill">4 teams</span>
+          </button>
+        </div>
+
+        <!-- 06 Architecture & 100x Scale -->
+        <div class="nav-group">
+          <div class="nav-section-title"><span>06 · Architecture &amp; RFC</span><span>6</span></div>
+          <button class="nav-item" data-tab="rfc" data-target="sec-excalidraw" onclick="navJump('rfc','sec-excalidraw',this)">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 9h6"/></svg>
+              <span>Excalidraw System Board</span>
+            </span>
+            <span class="nav-pill">SVG</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="rfc" data-target="sec-scale-sim" onclick="navJump('rfc','sec-scale-sim',this)">
+            <span class="nav-item-left"><span>100x Volume &amp; Cost Sim</span></span>
+            <span class="nav-pill">100M/d</span>
+          </button>
+          <button class="nav-item sub-item" data-tab="rfc" data-target="sec-ddl" onclick="navJump('rfc','sec-ddl',this)">
+            <span class="nav-item-left"><span>ClickHouse MergeTree DDL</span></span>
+            <span class="nav-pill">SQL</span>
+          </button>
+        </div>
       </div>
 
       <div class="sidebar-meta">
-        <div style="font-weight:600; color:var(--ink-1); margin-bottom:6px;">Corpus Telemetry</div>
-        <div class="sidebar-meta-row"><span>Exgentic v2</span><span class="mono" id="sideRuns">10,056 runs</span></div>
-        <div class="sidebar-meta-row"><span>Parquet Size</span><span class="mono" id="sideMb">231.7 MB</span></div>
+        <div style="font-weight:600; color:var(--ink-1); margin-bottom:4px;">Hydrated HF Datasets</div>
+        <div class="sidebar-meta-row"><span>Exgentic OTel v2</span><span class="mono" id="sideRuns">10,056 runs</span></div>
+        <div class="sidebar-meta-row"><span>Parquet Shards (9)</span><span class="mono" id="sideMb">231.7 MB</span></div>
         <div class="sidebar-meta-row"><span>OTel Spans</span><span class="mono" id="sideSpans">389,709</span></div>
         <div class="sidebar-meta-row"><span>IBM + sammshen</span><span class="mono">25,647 rows</span></div>
+        <div class="side-links">
+          <a href="https://github.com/ritwikareddykancharla/tracepulse-ai-observability" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="architecture.excalidraw" download="tracepulse-architecture.excalidraw">.excalidraw ↓</a>
+        </div>
       </div>
     </aside>
 
     <!-- Main Stage -->
-    <main class="stage">
+    <main class="stage all-views-mode" id="mainStage">
       <!-- VIEW 1: TELEMETRY PIPELINE -->
       <section class="view active" id="view-pipeline">
         <div class="page-head">
@@ -988,7 +1231,7 @@
         </div>
 
         <!-- Precision Vector SVG Live Topology -->
-        <div class="panel">
+        <div class="panel" id="sec-topology">
           <div class="panel-header">
             <div style="display:flex; align-items:center; gap:10px;">
               <span class="panel-title">Live Ingestion &amp; Tail-Sampling Topology</span>
@@ -1071,7 +1314,7 @@
 
         <div class="split-2">
           <!-- Benchmark Suite Breakdown -->
-          <div class="panel" style="margin-bottom:0;">
+          <div class="panel" style="margin-bottom:0;" id="sec-corpus">
             <div class="panel-header">
               <span class="panel-title">Exgentic Multi-Step Corpus Breakdown (10,056 Runs)</span>
               <span class="mono" style="font-size:11px; color:var(--ink-3);" id="duckScanLabel">DuckDB Scan: 171 ms</span>
@@ -1092,7 +1335,7 @@
           </div>
 
           <!-- Interactive Scrubber Sandbox -->
-          <div class="panel" style="margin-bottom:0;">
+          <div class="panel" style="margin-bottom:0;" id="sec-scrubber">
             <div class="panel-header">
               <span class="panel-title">Live Scrubber</span>
               <div class="seg-bar">
@@ -1168,7 +1411,7 @@
           </div>
         </div>
 
-        <div class="panel">
+        <div class="panel" id="sec-replay-gate">
           <div class="panel-header">
             <div style="display:flex; align-items:center; gap:10px;">
               <span class="panel-title">Candidate Trajectory Gate</span>
@@ -1189,7 +1432,7 @@
         </div>
 
         <div class="split-equal">
-          <div class="panel" style="margin-bottom:0;">
+          <div class="panel" style="margin-bottom:0;" id="sec-clusters">
             <div class="panel-header">
               <span class="panel-title">Root-Cause Failure Clusters (TF-IDF + k-means++)</span>
               <span class="mono" style="font-size:11px; color:var(--ink-3);">28 Regressed Runs</span>
@@ -1202,7 +1445,7 @@
             </div>
           </div>
 
-          <div class="panel" style="margin-bottom:0;">
+          <div class="panel" style="margin-bottom:0;" id="sec-pr-report">
             <div class="panel-header">
               <span class="panel-title">GitHub Actions Pull Request Report</span>
               <button type="button" class="ghost-btn" onclick="copyPrReport()" id="btnCopyPr">Copy Markdown</button>
@@ -1224,7 +1467,7 @@
         </div>
 
         <div class="split-2">
-          <div class="panel">
+          <div class="panel" id="sec-ablation">
             <div class="panel-header">
               <span class="panel-title">Calibration Ablation (Cohen&apos;s κ vs. Human Ground Truth)</span>
               <span class="tag tag-ok">Target κ ≥ 0.80</span>
@@ -1241,7 +1484,7 @@
             </div>
           </div>
 
-          <div class="panel">
+          <div class="panel" id="sec-bedrock-live">
             <div class="panel-header">
               <span class="panel-title">Live Bedrock Judge &amp; Reflector</span>
               <button type="button" class="btn-primary" id="btnLiveBedrock" onclick="runBedrockLive()">Evaluate on Bedrock</button>
@@ -1258,7 +1501,7 @@
           </div>
         </div>
 
-        <div class="panel" style="margin-bottom:0;">
+        <div class="panel" style="margin-bottom:0;" id="sec-hitl">
           <div class="panel-header">
             <div style="display:flex; align-items:center; gap:10px;">
               <span class="panel-title">Weekly 2% Stratified HITL Drift Queue</span>
@@ -1291,7 +1534,7 @@
           </div>
         </div>
 
-        <div class="split-3" style="margin-bottom:18px;">
+        <div class="split-3" style="margin-bottom:18px;" id="sec-drift-charts">
           <div class="panel" style="margin-bottom:0;">
             <div class="panel-header">
               <span class="panel-title">Context Token Shift (PSI)</span>
@@ -1322,7 +1565,7 @@
         </div>
 
         <div class="split-2">
-          <div class="panel" style="margin-bottom:0;">
+          <div class="panel" style="margin-bottom:0;" id="sec-shadow-eval">
             <div class="panel-header">
               <span class="panel-title">5% Asynchronous Shadow Evaluation</span>
               <span class="tag tag-warn" id="gwGateTag">Hold</span>
@@ -1342,7 +1585,7 @@
             </table>
           </div>
 
-          <div class="panel" style="margin-bottom:0;">
+          <div class="panel" style="margin-bottom:0;" id="sec-vpc-proxy">
             <div class="panel-header">
               <span class="panel-title">VPC Proxy &amp; Team Token Budgets</span>
               <span class="tag tag-ok">VPC Scrub Active</span>
@@ -1381,7 +1624,7 @@
           </div>
         </div>
 
-        <div class="panel">
+        <div class="panel" id="sec-excalidraw">
           <div class="panel-header">
             <span class="panel-title">Excalidraw System Board</span>
             <div style="display:flex; gap:6px; align-items:center;">
@@ -1454,6 +1697,7 @@
   <script>
     const S = {
       tab: 'pipeline',
+      mode: 'all',
       theme: 'dark',
       brand: 'TracePulse',
       traceId: '',
@@ -1471,6 +1715,7 @@
     function readHash() {
       const p = new URLSearchParams(window.location.hash.replace(/^#/, ''));
       if (p.get('tab')) S.tab = p.get('tab');
+      if (p.get('mode')) S.mode = p.get('mode');
       if (p.get('theme')) S.theme = p.get('theme');
       if (p.get('brand')) S.brand = p.get('brand');
       if (p.get('trace')) S.traceId = p.get('trace');
@@ -1479,6 +1724,7 @@
     function syncHash() {
       const p = new URLSearchParams();
       p.set('tab', S.tab);
+      p.set('mode', S.mode);
       p.set('theme', S.theme);
       p.set('brand', S.brand);
       if (S.traceId) p.set('trace', S.traceId);
@@ -1505,12 +1751,76 @@
       }
     }
 
-    function switchTab(t) {
-      S.tab = t;
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.tab === t));
-      document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === 'view-' + t));
+    function setLayoutMode(mode) {
+      S.mode = mode;
+      const stage = document.getElementById('mainStage');
+      stage.classList.toggle('all-views-mode', mode === 'all');
+      document.getElementById('modeBtnAll').classList.toggle('active', mode === 'all');
+      document.getElementById('modeBtnSingle').classList.toggle('active', mode === 'single');
       syncHash();
-      if (t === 'rfc') setTimeout(fitBoard, 30);
+      if (mode === 'all') setTimeout(fitBoard, 40);
+    }
+
+    function filterSidebar(q) {
+      const needle = String(q || '').trim().toLowerCase();
+      document.querySelectorAll('#sidebarTree .nav-group').forEach(grp => {
+        let anyVisible = false;
+        grp.querySelectorAll('.nav-item').forEach(btn => {
+          const match = !needle || btn.textContent.toLowerCase().includes(needle);
+          btn.style.display = match ? 'flex' : 'none';
+          if (match) anyVisible = true;
+        });
+        grp.style.display = anyVisible ? 'block' : 'none';
+      });
+    }
+
+    function navJump(tabId, targetId, btnEl) {
+      S.tab = tabId;
+      document.querySelectorAll('#sidebarTree .nav-item').forEach(el => el.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      if (S.mode === 'single') {
+        document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === 'view-' + tabId));
+        if (tabId === 'rfc') setTimeout(fitBoard, 30);
+      }
+
+      const target = document.getElementById(targetId) || document.getElementById('view-' + tabId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (target.classList.contains('panel')) {
+          target.classList.remove('focus-pulse');
+          void target.offsetWidth;
+          target.classList.add('focus-pulse');
+        }
+      }
+      syncHash();
+    }
+
+    function switchTab(t) {
+      const firstBtn = document.querySelector(`#sidebarTree .nav-item[data-tab="${t}"]`);
+      navJump(t, 'view-' + t, firstBtn);
+    }
+
+    function initScrollSpy() {
+      const stage = document.getElementById('mainStage');
+      stage.addEventListener('scroll', () => {
+        if (S.mode !== 'all') return;
+        const stageTop = stage.getBoundingClientRect().top;
+        let currentTab = S.tab;
+        document.querySelectorAll('.view').forEach(v => {
+          const offset = v.getBoundingClientRect().top - stageTop;
+          if (offset <= 160) currentTab = v.id.replace('view-', '');
+        });
+        if (currentTab !== S.tab) {
+          S.tab = currentTab;
+          const activeInside = document.querySelector('#sidebarTree .nav-item.active');
+          if (!activeInside || activeInside.dataset.tab !== currentTab) {
+            document.querySelectorAll('#sidebarTree .nav-item').forEach(el => el.classList.remove('active'));
+            const topBtn = document.querySelector(`#sidebarTree .nav-item[data-tab="${currentTab}"]:not(.sub-item)`);
+            if (topBtn) topBtn.classList.add('active');
+          }
+        }
+      }, { passive: true });
     }
 
     function toggleModal() { document.getElementById('cmdModal').classList.toggle('open'); }
@@ -1626,6 +1936,11 @@
       tag.textContent = S.outage ? 'Circuit Open · Priority Buffering' : 'Circuit Closed';
       rect.setAttribute('stroke', S.outage ? '#ef4444' : 'var(--border-strong)');
       document.getElementById('pathStage1').setAttribute('stroke-dasharray', S.outage ? '4 4' : '');
+      const sbPill = document.getElementById('navPillBreaker');
+      if (sbPill) {
+        sbPill.textContent = S.outage ? 'Open' : 'Closed';
+        sbPill.className = S.outage ? 'nav-pill err' : 'nav-pill';
+      }
     }
 
     function sendBurst() {
@@ -2135,10 +2450,13 @@
     async function boot() {
       readHash();
       applyChrome();
+      setLayoutMode(S.mode);
+      initScrollSpy();
       startSvgTopologyLoop();
       initWfCursor();
       initBoardEvents();
       updateSim();
+      setTimeout(fitBoard, 60);
 
       const ov = await fetch('/api/overview').then(r => r.json());
       S.overview = ov;
@@ -2186,6 +2504,15 @@
       `).join('');
 
       renderTraceItems('all');
+      const errCnt = S.traces.filter(t => t.error_spans > 0).length;
+      const loopCnt = S.traces.filter(t => t.loop_abort > 0).length;
+      document.getElementById('navPillTraces').textContent = String(S.traces.length);
+      document.getElementById('navPillErrTraces').textContent = String(errCnt);
+      document.getElementById('navPillLoopTraces').textContent = String(loopCnt);
+      if (hot.sdk_on_p99_ms != null) document.getElementById('navPillP99').textContent = `${hot.sdk_on_p99_ms.toFixed(2)}ms`;
+      if (ds.exgentic_total_runs_processed) document.getElementById('navPillRuns').textContent = ds.exgentic_total_runs_processed.toLocaleString();
+      if (jAbl.rationale_reflector_v3_kappa != null) document.getElementById('navPillKappa').textContent = `${jAbl.rationale_reflector_v3_kappa.toFixed(2)}κ`;
+
       const firstTrace = S.traceId || (S.traces[0] && S.traces[0].trace_id);
       if (firstTrace) openTrace(firstTrace);
 
