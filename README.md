@@ -2,7 +2,7 @@
 
 ![TracePulse Excalidraw Architecture](docs/architecture.svg)
 
-> **Editable Excalidraw Source:** [docs/architecture.excalidraw](docs/architecture.excalidraw) · **Systems Design RFC:** [ARCHITECTURE.md](ARCHITECTURE.md)
+> **Live CloudFront Workbench:** https://d20riy1t4j9xz4.cloudfront.net · **Editable Excalidraw Source:** [docs/architecture.excalidraw](docs/architecture.excalidraw) · **Systems Design RFC:** [ARCHITECTURE.md](ARCHITECTURE.md)
 
 `TracePulse` is an end-to-end internal AI & ML observability platform combining **OpenTelemetry `gen_ai.*` + `ml.*` instrumentation**, **priority ring-buffer backpressure**, **inline PII + Shannon-entropy secret scrubbing**, **trace-level tail-based sampling**, **deterministic Mock-MCP trajectory CI replay**, **shadow-traffic gateway routing**, and a **Generator -> Judge -> Rationale Reflector calibration loop**.
 
