@@ -3,1335 +3,1435 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TracePulse — AI &amp; ML Observability, Replay &amp; Judge Calibration Workbench</title>
+  <title>TracePulse — AI Observability &amp; Evaluation Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-canvas: #08090d;
-      --bg-rail: #0b0d13;
-      --bg-surface: #10131b;
-      --bg-elevated: #151924;
-      --bg-hover: rgba(255, 255, 255, 0.045);
-      --border-subtle: rgba(255, 255, 255, 0.075);
+      --bg-0: #09090b;
+      --bg-1: #0f0f12;
+      --bg-2: #141418;
+      --bg-3: #1c1c22;
+      --bg-hover: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.075);
       --border-strong: rgba(255, 255, 255, 0.14);
-      --text-primary: #f3f5f9;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent-cyan: #38bdf8;
-      --accent-cyan-soft: rgba(56, 189, 248, 0.13);
-      --accent-emerald: #10b981;
-      --accent-emerald-soft: rgba(16, 185, 129, 0.14);
-      --accent-amber: #f59e0b;
-      --accent-amber-soft: rgba(245, 158, 11, 0.14);
-      --accent-rose: #f43f5e;
-      --accent-rose-soft: rgba(244, 63, 94, 0.14);
-      --accent-violet: #a78bfa;
-      --shadow-card: 0 1px 0 rgba(255,255,255,0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.55);
-      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+      --ink-1: #fafafa;
+      --ink-2: #a1a1aa;
+      --ink-3: #71717a;
+      --cta-bg: #fafafa;
+      --cta-ink: #09090b;
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.14);
+      --sky: #38bdf8;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --rose: #ef4444;
+      --rose-soft: rgba(239, 68, 68, 0.12);
+      --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     html[data-theme="light"] {
-      --bg-canvas: #f6f8fb;
-      --bg-rail: #ffffff;
-      --bg-surface: #ffffff;
-      --bg-elevated: #f1f5f9;
-      --bg-hover: rgba(15, 23, 42, 0.045);
-      --border-subtle: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent-cyan: #0284c7;
-      --accent-cyan-soft: rgba(2, 132, 199, 0.1);
-      --accent-emerald: #059669;
-      --accent-emerald-soft: rgba(5, 150, 105, 0.1);
-      --accent-amber: #d97706;
-      --accent-amber-soft: rgba(217, 119, 6, 0.11);
-      --accent-rose: #e11d48;
-      --accent-rose-soft: rgba(225, 29, 72, 0.1);
-      --accent-violet: #7c3aed;
-      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+      --bg-0: #fafafa;
+      --bg-1: #f4f4f5;
+      --bg-2: #ffffff;
+      --bg-3: #f4f4f5;
+      --bg-hover: rgba(9, 9, 11, 0.035);
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --ink-1: #09090b;
+      --ink-2: #52525b;
+      --ink-3: #71717a;
+      --cta-bg: #09090b;
+      --cta-ink: #fafafa;
+      --indigo: #4f46e5;
+      --indigo-soft: rgba(79, 70, 229, 0.09);
+      --sky: #0284c7;
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.09);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.09);
+      --rose: #dc2626;
+      --rose-soft: rgba(220, 38, 38, 0.09);
+      --card-shadow: 0 1px 2px rgba(9, 9, 11, 0.04), 0 6px 16px -8px rgba(9, 9, 11, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       height: 100%;
-      background: var(--bg-canvas);
-      color: var(--text-primary);
+      background: var(--bg-0);
+      color: var(--ink-1);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       overflow: hidden;
     }
+
     .mono {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       font-variant-numeric: tabular-nums;
     }
 
-    /* App Shell Layout */
-    .app-shell {
+    code.inline-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      color: var(--ink-1);
+    }
+
+    /* App Layout */
+    .shell {
       display: grid;
-      grid-template-columns: 236px 1fr;
-      grid-template-rows: 54px 1fr;
+      grid-template-columns: 224px 1fr;
+      grid-template-rows: 48px 1fr;
       height: 100vh;
       width: 100vw;
     }
 
-    /* Top Command Bar */
+    /* Minimal Linear-style Topbar */
     .topbar {
       grid-column: 1 / -1;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 18px;
-      background: var(--bg-rail);
-      border-bottom: 1px solid var(--border-subtle);
-      z-index: 20;
+      padding: 0 16px;
+      background: var(--bg-1);
+      border-bottom: 1px solid var(--border);
+      z-index: 30;
     }
-    .brand-cluster {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(16,185,129,0.18));
-      border: 1px solid rgba(56,189,248,0.4);
-      display: grid;
-      place-items: center;
-      color: var(--accent-cyan);
-      box-shadow: 0 0 18px rgba(56,189,248,0.18);
-    }
-    .brand-name {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-    }
-    .brand-switch {
-      display: inline-flex;
-      align-items: center;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 2px;
-      margin-left: 6px;
-    }
-    .brand-switch button {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.18s var(--ease-out-expo);
-    }
-    .brand-switch button.active {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
-    }
-
-    .telemetry-pills {
+    .topbar-left {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .status-pill {
+    .logo-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--ink-1);
+      color: var(--bg-0);
+      display: grid;
+      place-items: center;
+    }
+    .workspace-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .sep-slash {
+      color: var(--ink-3);
+      font-size: 13px;
+    }
+    .brand-pill-toggle {
       display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px;
     }
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-emerald);
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: livePulse 2.2s infinite;
+    .brand-pill-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    @keyframes livePulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
-      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    .brand-pill-toggle button.active {
+      background: var(--bg-3);
+      color: var(--ink-1);
+      font-weight: 600;
     }
 
-    .topbar-actions {
+    .topbar-right {
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .icon-btn {
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: var(--ink-2);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+      animation: pulseRing 2.4s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .ghost-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
+      height: 28px;
+      padding: 0 9px;
       border-radius: 6px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--ink-2);
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
     }
-    .icon-btn:hover {
+    .ghost-btn:hover {
       border-color: var(--border-strong);
-      color: var(--text-primary);
-      transform: translateY(-1px);
+      color: var(--ink-1);
+      background: var(--bg-3);
     }
     .kbd {
       font-family: 'JetBrains Mono', monospace;
       font-size: 10px;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
+      color: var(--ink-3);
+      padding: 0 4px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: var(--bg-1);
     }
 
-    /* Left Sidebar Rail */
+    /* Sidebar Navigation */
     .sidebar {
-      background: var(--bg-rail);
-      border-right: 1px solid var(--border-subtle);
+      background: var(--bg-1);
+      border-right: 1px solid var(--border);
       padding: 14px 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      overflow-y: auto;
     }
-    .nav-group-label {
+    .nav-section-title {
       font-size: 10.5px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--text-muted);
-      padding: 6px 10px 6px;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      padding: 4px 10px 8px;
     }
-    .nav-btn {
+    .nav-item {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 9px;
-      padding: 8.5px 10px;
-      margin-bottom: 3px;
-      border-radius: 7px;
-      border: 1px solid transparent;
+      padding: 7.5px 10px;
+      margin-bottom: 2px;
+      border-radius: 6px;
+      border: none;
       background: transparent;
-      color: var(--text-secondary);
-      font-size: 12.8px;
+      color: var(--ink-2);
+      font-size: 12.5px;
       font-weight: 500;
-      text-align: left;
       cursor: pointer;
-      transition: all 0.18s var(--ease-out-expo);
-      position: relative;
+      transition: all 0.16s var(--ease-out);
     }
-    .nav-btn-left {
+    .nav-item-left {
       display: flex;
       align-items: center;
       gap: 9px;
-      min-width: 0;
     }
-    .nav-btn svg {
+    .nav-item svg {
       width: 15px;
       height: 15px;
-      flex-shrink: 0;
-      opacity: 0.78;
-      transition: transform 0.2s var(--ease-spring), opacity 0.2s;
+      opacity: 0.7;
+      transition: opacity 0.16s, color 0.16s;
     }
-    .nav-btn:hover {
+    .nav-item:hover {
       background: var(--bg-hover);
-      color: var(--text-primary);
+      color: var(--ink-1);
     }
-    .nav-btn:hover svg { transform: scale(1.08); opacity: 1; }
-    .nav-btn.active {
-      background: var(--accent-cyan-soft);
-      border-color: rgba(56, 189, 248, 0.28);
-      color: var(--text-primary);
+    .nav-item.active {
+      background: var(--bg-3);
+      color: var(--ink-1);
       font-weight: 600;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
     }
-    .nav-btn.active svg { color: var(--accent-cyan); opacity: 1; }
+    .nav-item.active svg {
+      opacity: 1;
+      color: var(--indigo);
+    }
 
-    .corpus-card {
-      padding: 11px;
+    .sidebar-meta {
+      padding: 12px;
       border-radius: 8px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-2);
+      border: 1px solid var(--border);
       font-size: 11.5px;
     }
-    .corpus-card-title {
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .corpus-stat-row {
+    .sidebar-meta-row {
       display: flex;
       justify-content: space-between;
-      color: var(--text-secondary);
       padding: 2.5px 0;
+      color: var(--ink-2);
+    }
+    .sidebar-meta-row span:last-child {
+      color: var(--ink-1);
+      font-weight: 500;
     }
 
-    /* Main Workspace Viewport */
-    .main-stage {
+    /* Main Content Stage */
+    .stage {
       overflow-y: auto;
-      padding: 20px 24px 44px;
-      scroll-behavior: smooth;
+      padding: 24px 28px 48px;
     }
-    .tab-panel {
+    .view {
       display: none;
-      animation: panelEnter 0.34s var(--ease-out-expo) both;
+      max-width: 1360px;
+      margin: 0 auto;
+      animation: fadeSlide 0.26s var(--ease-out) both;
     }
-    .tab-panel.active { display: block; }
-    @keyframes panelEnter {
-      from { opacity: 0; transform: translateY(8px); }
+    .view.active { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .section-header {
+    .page-head {
       display: flex;
-      align-items: flex-end;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
-    .section-title {
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.022em;
-      color: var(--text-primary);
+    .page-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink-1);
     }
-    .section-sub {
-      color: var(--text-secondary);
+    .page-desc {
       font-size: 13px;
+      color: var(--ink-2);
       margin-top: 3px;
     }
-
-    /* Metric Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .kpi-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 13px 15px;
-      box-shadow: var(--shadow-card);
-      transition: border-color 0.2s ease, transform 0.2s var(--ease-out-expo);
-    }
-    .kpi-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-    .kpi-label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-    .kpi-value {
-      font-size: 22px;
-      font-weight: 700;
-      margin: 5px 0 3px;
-      letter-spacing: -0.03em;
-    }
-    .kpi-foot {
-      font-size: 11.5px;
-      color: var(--text-secondary);
-    }
-
-    /* Generic Surface Cards */
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 16px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 16px;
-    }
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .card-title {
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
+    .head-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 16px;
-    }
-    .grid-equal {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      flex-shrink: 0;
     }
 
-    /* Buttons & Badges */
-    .btn {
+    /* Buttons */
+    .btn-primary, .btn-outline, .ghost-btn, .tag, .seg-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 13px;
-      border-radius: 7px;
+      gap: 6px;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
       font-size: 12.5px;
       font-weight: 600;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
-      color: var(--text-primary);
       cursor: pointer;
-      transition: all 0.16s var(--ease-out-expo);
+      transition: opacity 0.15s, transform 0.15s;
     }
-    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
-    .btn:active { transform: translateY(0); }
-    .btn-primary {
-      background: var(--accent-cyan);
-      border-color: var(--accent-cyan);
-      color: #04111d;
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-0.5px); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-2);
+      color: var(--ink-1);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
     }
-    .btn-danger {
-      background: var(--accent-rose-soft);
-      border-color: rgba(244, 63, 94, 0.45);
-      color: var(--accent-rose);
-    }
-    .btn-danger.active {
-      background: var(--accent-rose);
-      color: #ffffff;
+    .btn-outline:hover { background: var(--bg-3); }
+    .btn-outline.danger-active {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--rose);
     }
 
-    .badge {
+    /* Vercel-style Unified Metric Strip (Clean Monochrome Numbers) */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .metric-cell {
+      padding: 16px 20px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .metric-cell:last-child { border-right: none; }
+    .metric-label {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .metric-val {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      color: var(--ink-1);
+      margin: 6px 0 4px;
+    }
+    .metric-sub {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot-sm {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Cards & Grids */
+    .panel {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-1);
+      letter-spacing: -0.01em;
+    }
+    .panel-body { padding: 16px 18px; }
+
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .split-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    /* Subtle Status Tags */
+    .tag {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 2px 8px;
-      border-radius: 5px;
+      padding: 2px 7px;
+      border-radius: 4px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 500;
       font-family: 'JetBrains Mono', monospace;
+      border: 1px solid transparent;
     }
-    .badge-ok { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
-    .badge-err { background: var(--accent-rose-soft); color: var(--accent-rose); }
-    .badge-warn { background: var(--accent-amber-soft); color: var(--accent-amber); }
-    .badge-info { background: var(--accent-cyan-soft); color: var(--accent-cyan); }
+    .tag-ok { background: var(--emerald-soft); color: var(--emerald); }
+    .tag-warn { background: var(--amber-soft); color: var(--amber); }
+    .tag-err { background: var(--rose-soft); color: var(--rose); }
+    .tag-neutral { background: var(--bg-3); color: var(--ink-2); border-color: var(--border); }
 
-    /* Telemetry Stream Canvas */
-    .stream-canvas-wrap {
-      position: relative;
-      width: 100%;
-      height: 232px;
-      border-radius: 8px;
-      background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.07), transparent 70%), var(--bg-canvas);
-      border: 1px solid var(--border-subtle);
-      overflow: hidden;
+    /* Segmented Pill Controls */
+    .seg-bar {
+      display: inline-flex;
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
     }
-    #telemetryCanvas {
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .seg-btn:hover { color: var(--ink-1); }
+    .seg-btn.active {
+      background: var(--bg-3);
+      color: var(--ink-1);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.18);
+    }
+
+    /* SVG Topology Flow Stage */
+    .topology-stage {
       width: 100%;
-      height: 100%;
+      background: radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.055), transparent 70%), var(--bg-1);
+      padding: 8px 12px;
+    }
+    #topologySvg {
+      width: 100%;
+      height: 256px;
       display: block;
     }
 
-    /* Inputs & Textareas */
-    input[type="text"], select, textarea {
-      width: 100%;
-      background: var(--bg-canvas);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      border-radius: 7px;
-      padding: 8px 10px;
-      font-family: inherit;
-      font-size: 12.5px;
-      transition: border-color 0.15s ease;
-    }
-    input[type="text"]:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent-cyan);
-    }
-
-    /* Tables */
-    .data-table {
+    /* Clean Data Table */
+    .clean-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 12.5px;
     }
-    .data-table th {
+    .clean-table th {
       text-align: left;
       font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border-subtle);
+      font-weight: 500;
+      color: var(--ink-3);
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-1);
     }
-    .data-table td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
+    .clean-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-2);
     }
-    .data-table tr:hover td {
+    .clean-table tr:last-child td { border-bottom: none; }
+    .clean-table tr:hover td {
       background: var(--bg-hover);
-      color: var(--text-primary);
+      color: var(--ink-1);
     }
 
-    /* Perfetto Trace Waterfall Layout */
-    .waterfall-shell {
-      display: grid;
-      grid-template-columns: 330px 1fr;
-      gap: 14px;
-      min-height: 540px;
-    }
-    .trace-list-pane {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
+    .mini-bar-wrap {
       display: flex;
-      flex-direction: column;
-      max-height: 640px;
+      align-items: center;
+      gap: 8px;
     }
-    .trace-filter-bar {
-      padding: 10px;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
+    .mini-bar-bg {
+      width: 64px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--bg-3);
+      overflow: hidden;
     }
-    .chip {
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      padding: 3px 8px;
-      border-radius: 5px;
-      font-size: 11px;
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--ink-1);
+    }
+
+    /* Inputs */
+    input[type="text"], select, textarea {
+      width: 100%;
+      background: var(--bg-1);
+      color: var(--ink-1);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      line-height: 1.5;
+      transition: border-color 0.15s;
+    }
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--indigo);
+    }
+
+    .result-box {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 12px;
+      font-size: 12px;
+    }
+    .redact-chip {
+      background: var(--rose-soft);
+      color: var(--rose);
+      padding: 1px 5px;
+      border-radius: 3px;
       font-weight: 600;
-      cursor: pointer;
+      font-size: 11px;
     }
-    .chip.active {
-      background: var(--accent-cyan-soft);
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
+
+    /* Perfetto Waterfall */
+    .wf-grid {
+      display: grid;
+      grid-template-columns: 316px 1fr;
+      gap: 16px;
+      align-items: start;
     }
-    .trace-items {
+    .trace-list-scroll {
+      max-height: 560px;
       overflow-y: auto;
-      flex: 1;
     }
-    .trace-row-btn {
+    .trace-item-btn {
       width: 100%;
       text-align: left;
-      padding: 10px 12px;
+      padding: 11px 14px;
       background: transparent;
       border: none;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border);
       color: inherit;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: background 0.14s;
     }
-    .trace-row-btn:hover { background: var(--bg-hover); }
-    .trace-row-btn.active {
-      background: var(--accent-cyan-soft);
-      box-shadow: inset 3px 0 0 var(--accent-cyan);
+    .trace-item-btn:hover { background: var(--bg-hover); }
+    .trace-item-btn.active {
+      background: var(--bg-3);
+      box-shadow: inset 2px 0 0 var(--indigo);
     }
 
-    .gantt-pane {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .gantt-ruler {
+    .wf-ruler {
       display: grid;
-      grid-template-columns: 230px 1fr;
-      padding: 6px 0;
-      border-bottom: 1px solid var(--border-strong);
+      grid-template-columns: 220px 1fr;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
       font-size: 11px;
-      color: var(--text-muted);
+      color: var(--ink-3);
+      background: var(--bg-1);
     }
-    .gantt-ticks {
+    .wf-ticks {
       display: flex;
       justify-content: space-between;
-      position: relative;
     }
-    .gantt-rows-wrap {
+    .wf-rows-area {
       position: relative;
-      padding-top: 6px;
+      padding: 4px 0;
     }
-    .gantt-crosshair {
+    .wf-cursor {
       position: absolute;
       top: 0;
       bottom: 0;
       width: 1px;
-      background: var(--accent-cyan);
+      background: var(--indigo);
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.12s;
       z-index: 5;
     }
-    .gantt-crosshair-tag {
+    .wf-cursor-badge {
       position: absolute;
-      top: -22px;
+      top: -20px;
       transform: translateX(-50%);
-      background: var(--accent-cyan);
-      color: #04111d;
+      background: var(--indigo);
+      color: #ffffff;
       font-size: 10px;
-      font-weight: 700;
       padding: 1px 5px;
       border-radius: 3px;
       white-space: nowrap;
     }
-    .gantt-row {
+    .wf-row {
       display: grid;
-      grid-template-columns: 230px 1fr;
+      grid-template-columns: 220px 1fr;
       align-items: center;
-      padding: 6px 4px;
-      border-bottom: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      border-bottom: 1px solid var(--border);
       cursor: pointer;
-      border-radius: 5px;
-      transition: background 0.14s;
+      transition: background 0.12s;
     }
-    .gantt-row:hover, .gantt-row.selected {
-      background: var(--bg-hover);
-    }
-    .gantt-label {
+    .wf-row:hover, .wf-row.selected { background: var(--bg-hover); }
+    .wf-name {
       font-size: 12px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       padding-right: 10px;
     }
-    .gantt-track {
+    .wf-lane {
       position: relative;
-      height: 22px;
-      background: rgba(148, 163, 184, 0.06);
+      height: 20px;
+      background: repeating-linear-gradient(90deg, transparent, transparent calc(25% - 1px), var(--border) 25%);
       border-radius: 4px;
-      overflow: hidden;
     }
-    .gantt-bar {
+    .wf-bar {
       position: absolute;
-      top: 3px;
+      top: 2px;
       height: 16px;
       border-radius: 4px;
-      transform-origin: left center;
-      animation: barReveal 0.48s var(--ease-out-expo) both;
       display: flex;
       align-items: center;
       padding: 0 6px;
-      font-size: 10px;
-      font-weight: 600;
-      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 500;
+      transform-origin: left center;
+      animation: growBar 0.36s var(--ease-out) both;
       white-space: nowrap;
     }
-    @keyframes barReveal {
-      from { transform: scaleX(0); opacity: 0.2; }
+    @keyframes growBar {
+      from { transform: scaleX(0); opacity: 0.3; }
       to { transform: scaleX(1); opacity: 1; }
     }
-    .ttft-pin {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: #ffffff;
-      opacity: 0.85;
-    }
 
-    .blob-drawer {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 8px;
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-strong);
-      animation: panelEnter 0.24s var(--ease-out-expo) both;
-    }
-    .redacted-tok {
-      background: var(--accent-rose-soft);
-      color: var(--accent-rose);
-      border: 1px solid rgba(244, 63, 94, 0.35);
-      padding: 0 4px;
-      border-radius: 3px;
-      font-weight: 600;
-    }
-
-    /* Judge Ablation Bars */
-    .ablation-row {
-      margin-bottom: 11px;
-    }
-    .ablation-meta {
+    /* Progress Bars */
+    .prog-row { margin-bottom: 13px; }
+    .prog-head {
       display: flex;
       justify-content: space-between;
-      font-size: 12.5px;
-      margin-bottom: 4px;
+      font-size: 12px;
+      margin-bottom: 5px;
     }
-    .ablation-track {
-      height: 11px;
-      background: var(--bg-elevated);
-      border-radius: 999px;
+    .prog-track {
+      position: relative;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--bg-3);
       overflow: hidden;
-      border: 1px solid var(--border-subtle);
     }
-    .ablation-fill {
+    .prog-fill {
       height: 100%;
-      border-radius: 999px;
-      transition: width 0.7s var(--ease-spring);
+      border-radius: 99px;
+      transition: width 0.55s var(--ease-out);
     }
 
-    /* Excalidraw Interactive Whiteboard Frame */
-    .excali-viewport {
+    /* Excalidraw Canvas */
+    .excali-frame {
       width: 100%;
-      height: 580px;
-      background: #fdfdfb;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      overflow: hidden;
+      height: 540px;
+      background: #fcfcfa;
       position: relative;
+      overflow: hidden;
       cursor: grab;
     }
-    .excali-viewport:active { cursor: grabbing; }
-    .excali-stage {
+    .excali-frame:active { cursor: grabbing; }
+    .excali-inner {
       transform-origin: 0 0;
-      transition: transform 0.08s linear;
-      width: 1520px;
-      height: 880px;
+      width: 1600px;
+      height: 860px;
     }
-    .excali-stage img {
-      width: 1520px;
-      height: 880px;
+    .excali-inner img {
+      width: 1600px;
+      height: 860px;
       display: block;
       user-select: none;
       -webkit-user-drag: none;
     }
-    .excali-toolbar {
+    .excali-controls {
       position: absolute;
       bottom: 14px;
       right: 14px;
       display: flex;
       gap: 6px;
-      background: rgba(15, 23, 42, 0.86);
+      background: rgba(24, 24, 27, 0.88);
       backdrop-filter: blur(8px);
-      padding: 6px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.14);
+      padding: 5px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.12);
     }
-    .excali-toolbar button, .excali-toolbar a {
+    .excali-controls button, .excali-controls a {
       background: transparent;
-      border: 1px solid rgba(255,255,255,0.16);
-      color: #f8fafc;
-      padding: 4px 9px;
-      border-radius: 5px;
+      border: none;
+      color: #fafafa;
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 4px;
       text-decoration: none;
       cursor: pointer;
     }
-    .excali-toolbar button:hover, .excali-toolbar a:hover {
+    .excali-controls button:hover, .excali-controls a:hover {
       background: rgba(255,255,255,0.12);
     }
 
-    /* Command Palette Modal */
-    .cmd-backdrop {
+    pre.code-pane {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    /* Command Modal */
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(3px);
       display: none;
       place-items: start center;
-      padding-top: 11vh;
+      padding-top: 12vh;
       z-index: 100;
     }
-    .cmd-backdrop.open { display: grid; }
-    .cmd-modal {
-      width: min(540px, 92vw);
-      background: var(--bg-surface);
+    .modal-bg.open { display: grid; }
+    .modal-card {
+      width: min(480px, 92vw);
+      background: var(--bg-2);
       border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.65);
+      border-radius: 10px;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.5);
       overflow: hidden;
     }
-    .cmd-item {
+    .modal-item {
       width: 100%;
       padding: 10px 14px;
       background: transparent;
       border: none;
-      border-top: 1px solid var(--border-subtle);
-      color: var(--text-primary);
+      border-top: 1px solid var(--border);
+      color: var(--ink-1);
       display: flex;
       justify-content: space-between;
+      font-size: 12.5px;
       cursor: pointer;
-      font-size: 13px;
     }
-    .cmd-item:hover { background: var(--accent-cyan-soft); }
+    .modal-item:hover { background: var(--bg-3); }
 
-    pre.code-block {
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 12px;
-      overflow-x: auto;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    @media (max-width: 1120px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .grid-2, .grid-equal, .grid-3, .waterfall-shell { grid-template-columns: 1fr; }
-      .app-shell { grid-template-columns: 1fr; }
+    @media (max-width: 1080px) {
+      .metric-strip { grid-template-columns: repeat(2, 1fr); }
+      .split-2, .split-equal, .split-3, .wf-grid { grid-template-columns: 1fr; }
+      .shell { grid-template-columns: 1fr; }
       .sidebar { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Command Bar -->
+  <div class="shell">
+    <!-- Clean Topbar -->
     <header class="topbar">
-      <div class="brand-cluster">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <div class="topbar-left">
+        <div class="logo-box" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
           </svg>
         </div>
-        <span class="brand-name" id="brandTitle">TracePulse</span>
-        <span class="badge badge-info">OTel gen_ai.* + ml.*</span>
-        <div class="brand-switch" title="Preview instant single-constant brand switch">
-          <button type="button" id="brandBtnTracePulse" class="active" onclick="setBrand('TracePulse')">TracePulse</button>
-          <button type="button" id="brandBtnAgentDen" onclick="setBrand('AgentDen')">AgentDen</button>
+        <span class="workspace-name" id="brandTitle">TracePulse</span>
+        <span class="sep-slash">/</span>
+        <span style="color:var(--ink-2); font-size:12.5px;">Observability Platform</span>
+        <div class="brand-pill-toggle" style="margin-left:6px;" title="Switch workspace brand">
+          <button type="button" id="btnBrandTP" class="active" onclick="setBrand('TracePulse')">TracePulse</button>
+          <button type="button" id="btnBrandAD" onclick="setBrand('AgentDen')">AgentDen</button>
         </div>
       </div>
 
-      <div class="telemetry-pills">
-        <div class="status-pill">
-          <span class="pulse-dot"></span>
-          <span class="mono" id="topCorpusBadge">232 MB Exgentic Parquet (10,056 Runs)</span>
+      <div class="topbar-right">
+        <div class="live-indicator">
+          <span class="status-dot"></span>
+          <span class="mono" id="topCorpusSummary">10,056 HF Traces · Bedrock Active</span>
         </div>
-        <div class="status-pill mono" id="topHotPathBadge">p99 SDK Overhead: 0.04 ms</div>
-        <div class="status-pill mono" id="topBedrockBadge">Judge: Nova Micro + Nova Lite</div>
-      </div>
-
-      <div class="topbar-actions">
-        <button type="button" class="icon-btn" onclick="toggleCmdModal()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span>Jump</span>
+        <button type="button" class="ghost-btn" onclick="toggleModal()">
+          <span>Navigate</span>
           <span class="kbd">⌘K</span>
         </button>
-        <button type="button" class="icon-btn" onclick="toggleTheme()" id="themeToggleBtn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2"/></svg>
-          <span id="themeLabel">Light</span>
+        <button type="button" class="ghost-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Toggle theme">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2"/></svg>
+          <span id="themeText">Light</span>
         </button>
       </div>
     </header>
 
-    <!-- Left Navigation Rail -->
+    <!-- Left Rail -->
     <aside class="sidebar">
       <div>
-        <div class="nav-group-label">Observability Planes</div>
-        <button class="nav-btn active" data-tab="pipeline" onclick="switchTab('pipeline')">
-          <span class="nav-btn-left">
+        <div class="nav-section-title">Platform</div>
+        <button class="nav-item active" data-tab="pipeline" onclick="switchTab('pipeline')">
+          <span class="nav-item-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            <span>Telemetry &amp; Backpressure</span>
+            <span>Telemetry Pipeline</span>
           </span>
           <span class="kbd">1</span>
         </button>
-        <button class="nav-btn" data-tab="waterfall" onclick="switchTab('waterfall')">
-          <span class="nav-btn-left">
+        <button class="nav-item" data-tab="waterfall" onclick="switchTab('waterfall')">
+          <span class="nav-item-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="15" y2="6"/><line x1="7" y1="12" x2="21" y2="12"/><line x1="5" y1="18" x2="17" y2="18"/></svg>
-            <span>Perfetto Trace Waterfall</span>
+            <span>Trace Waterfall</span>
           </span>
           <span class="kbd">2</span>
         </button>
-        <button class="nav-btn" data-tab="replay" onclick="switchTab('replay')">
-          <span class="nav-btn-left">
+        <button class="nav-item" data-tab="replay" onclick="switchTab('replay')">
+          <span class="nav-item-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-            <span>Mock-MCP Replay &amp; CI</span>
+            <span>Trajectory Replay</span>
           </span>
           <span class="kbd">3</span>
         </button>
-        <button class="nav-btn" data-tab="judge" onclick="switchTab('judge')">
-          <span class="nav-btn-left">
+        <button class="nav-item" data-tab="judge" onclick="switchTab('judge')">
+          <span class="nav-item-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 9l9-4 9 4M5 9l-2 6h6l-2-6M19 9l-2 6h6l-2-6"/></svg>
-            <span>Judge &amp; Reflector Studio</span>
+            <span>Judge &amp; Reflector</span>
           </span>
           <span class="kbd">4</span>
         </button>
-        <button class="nav-btn" data-tab="drift" onclick="switchTab('drift')">
-          <span class="nav-btn-left">
+        <button class="nav-item" data-tab="drift" onclick="switchTab('drift')">
+          <span class="nav-item-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-7"/></svg>
-            <span>Drift &amp; Shadow Gateway</span>
+            <span>Drift &amp; Gateway</span>
           </span>
           <span class="kbd">5</span>
         </button>
-        <button class="nav-btn" data-tab="rfc" onclick="switchTab('rfc')">
-          <span class="nav-btn-left">
+        <button class="nav-item" data-tab="rfc" onclick="switchTab('rfc')">
+          <span class="nav-item-left">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 9h6"/></svg>
-            <span>Excalidraw RFC &amp; 100x</span>
+            <span>Architecture &amp; Scale</span>
           </span>
           <span class="kbd">6</span>
         </button>
       </div>
 
-      <div class="corpus-card">
-        <div class="corpus-card-title">
-          <span>HF Benchmark Corpus</span>
-          <span class="badge badge-ok">AUTH</span>
-        </div>
-        <div class="corpus-stat-row"><span>Exgentic OTel v2</span><span class="mono" id="railExgenticRuns">10,056 runs</span></div>
-        <div class="corpus-stat-row"><span>Parquet Volume</span><span class="mono" id="railParquetSize">231.7 MB</span></div>
-        <div class="corpus-stat-row"><span>IBM OTel Trees</span><span class="mono">767 traces</span></div>
-        <div class="corpus-stat-row"><span>sammshen Turns</span><span class="mono">24,880 turns</span></div>
-        <div class="corpus-stat-row"><span>Anomaly Recall</span><span class="mono" style="color:var(--accent-emerald)">100.0%</span></div>
+      <div class="sidebar-meta">
+        <div style="font-weight:600; color:var(--ink-1); margin-bottom:6px;">Corpus Telemetry</div>
+        <div class="sidebar-meta-row"><span>Exgentic v2</span><span class="mono" id="sideRuns">10,056 runs</span></div>
+        <div class="sidebar-meta-row"><span>Parquet Size</span><span class="mono" id="sideMb">231.7 MB</span></div>
+        <div class="sidebar-meta-row"><span>OTel Spans</span><span class="mono" id="sideSpans">389,709</span></div>
+        <div class="sidebar-meta-row"><span>IBM + sammshen</span><span class="mono">25,647 rows</span></div>
       </div>
     </aside>
 
-    <!-- Main Workbench Stage -->
-    <main class="main-stage">
-      <!-- TAB 1: TELEMETRY & BACKPRESSURE -->
-      <section class="tab-panel active" id="panel-pipeline">
-        <div class="section-header">
+    <!-- Main Stage -->
+    <main class="stage">
+      <!-- VIEW 1: TELEMETRY PIPELINE -->
+      <section class="view active" id="view-pipeline">
+        <div class="page-head">
           <div>
-            <h1 class="section-title">Streaming OTel GenAI Telemetry, Ring-Buffer Backpressure &amp; Tail Sampling</h1>
-            <p class="section-sub">Sub-2ms non-blocking span instrumentation with inline PII + Shannon-entropy scrubbing and 100% anomaly tail retention.</p>
+            <h1 class="page-title">Telemetry Pipeline</h1>
+            <p class="page-desc">OpenTelemetry span ingestion, priority ring-buffer backpressure, inline secret scrubbing, and tail-based sampling.</p>
           </div>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn btn-danger" id="outageToggleBtn" onclick="toggleCollectorOutage()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              <span id="outageBtnLabel">Simulate Collector 503 Outage</span>
+          <div class="head-actions">
+            <button type="button" class="btn-outline" id="btnOutage" onclick="toggleOutage()">
+              <span id="outageLabel">Simulate 503 Outage</span>
             </button>
-            <button type="button" class="btn btn-primary" onclick="triggerLiveSpanBurst()">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              <span>Inject Anomaly + PII Burst</span>
+            <button type="button" class="btn-primary" onclick="sendBurst()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>Send Span Burst</span>
             </button>
           </div>
         </div>
 
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">SDK p99 Hot-Path Overhead</div>
-            <div class="kpi-value mono" id="kpiHotPath" style="color:var(--accent-cyan)">0.04 ms</div>
-            <div class="kpi-foot">SLO target &lt; 2.00 ms (0 ERROR drops)</div>
+        <div class="metric-strip">
+          <div class="metric-cell">
+            <div class="metric-label">
+              <span>p99 SDK Overhead</span>
+              <span class="tag tag-ok">SLO &lt; 2ms</span>
+            </div>
+            <div class="metric-val mono" id="mHotPath">0.15 ms</div>
+            <div class="metric-sub"><span class="dot-sm" style="background:var(--emerald)"></span>0.04 ms on 503 · 0 error drops</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Full Parquet Runs Scanned</div>
-            <div class="kpi-value mono" id="kpiTotalRuns">10,056</div>
-            <div class="kpi-foot" id="kpiTotalSpansFoot">231.7 MB across 9 Parquet shards</div>
+          <div class="metric-cell">
+            <div class="metric-label">
+              <span>Corpus Spans Processed</span>
+              <span class="mono" style="color:var(--ink-3); font-size:11px;">9 Shards</span>
+            </div>
+            <div class="metric-val mono" id="mTotalSpans">389,709</div>
+            <div class="metric-sub" id="mTotalRunsSub">10,056 Exgentic runs · 231.7 MB Parquet</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Tail-Sampling Volume Saved</div>
-            <div class="kpi-value mono" id="kpiVolSaved" style="color:var(--accent-emerald)">64.2%</div>
-            <div class="kpi-foot">100% ERROR/LOOP + 5% baseline</div>
+          <div class="metric-cell">
+            <div class="metric-label">
+              <span>Collector Throughput</span>
+              <span class="tag tag-neutral">100% Recall</span>
+            </div>
+            <div class="metric-val mono" id="mThroughput">223.2K/s</div>
+            <div class="metric-sub">100% errors &amp; loops · 5% healthy baseline</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Cold-Blob Dedup &amp; Gzip</div>
-            <div class="kpi-value mono" id="kpiCompression">4.8x</div>
-            <div class="kpi-foot" id="kpiDedupFoot">SHA-256 content-addressed S3 URI</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Calibrated Judge Kappa</div>
-            <div class="kpi-value mono" id="kpiJudgeKappa" style="color:var(--accent-violet)">0.883</div>
-            <div class="kpi-foot">+0.217 lift over binary-label tuning</div>
+          <div class="metric-cell">
+            <div class="metric-label">
+              <span>Calibrated Judge Alignment</span>
+              <span class="tag tag-ok">v3.0</span>
+            </div>
+            <div class="metric-val mono" id="mKappa">0.900 κ</div>
+            <div class="metric-sub">+0.200 κ over binary-label tuning</div>
           </div>
         </div>
 
-        <!-- 60fps Live Physics Telemetry Stream -->
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">
-              <span>Live Span Packet Physics: Ring Buffer -&gt; PII/Entropy Scrubber -&gt; Tail Sampler -&gt; Hot OLAP &amp; Cold Blobs</span>
-              <span class="badge badge-ok" id="circuitStateBadge">CIRCUIT CLOSED · STREAMING</span>
+        <!-- Precision Vector SVG Live Topology -->
+        <div class="panel">
+          <div class="panel-header">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="panel-title">Live Ingestion &amp; Tail-Sampling Topology</span>
+              <span class="tag tag-ok" id="breakerTag">Circuit Closed</span>
             </div>
-            <div class="mono" style="font-size:11.5px; color:var(--text-secondary)" id="canvasLiveCounters">
-              Ring: 0 / 4,096 · Shed Healthy: 95% · Retained Anomalies: 100%
+            <div class="mono" style="font-size:11.5px; color:var(--ink-2);" id="livePipeStats">
+              Ring: 14 / 4,096 · Shed Healthy: 1,420 · Retained Anomalies: 312
             </div>
           </div>
-          <div class="stream-canvas-wrap">
-            <canvas id="telemetryCanvas"></canvas>
+          <div class="topology-stage">
+            <svg id="topologySvg" viewBox="0 0 1080 250" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="conduitActive" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#6366f1" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0.45"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Smooth S-Curve Conduits -->
+              <path id="pathStage1" d="M 190 125 L 265 125" fill="none" stroke="var(--border-strong)" stroke-width="2"/>
+              <path id="pathStage2" d="M 455 125 L 525 125" fill="none" stroke="var(--border-strong)" stroke-width="2"/>
+              <path id="pathBranchHot" d="M 695 125 C 765 125, 780 56, 855 56" fill="none" stroke="var(--border-strong)" stroke-width="2"/>
+              <path id="pathBranchCold" d="M 695 125 L 855 125" fill="none" stroke="var(--border-strong)" stroke-width="2"/>
+              <path id="pathBranchShed" d="M 695 125 C 765 125, 780 194, 855 194" fill="none" stroke="var(--border)" stroke-width="1.6" stroke-dasharray="5 4"/>
+
+              <!-- Particle Layer -->
+              <g id="svgParticlesLayer"></g>
+
+              <!-- Node 1: SDK Ring Buffer -->
+              <g transform="translate(26, 84)">
+                <rect width="164" height="82" rx="9" fill="var(--bg-2)" stroke="var(--border-strong)" stroke-width="1.2" id="nodeRingRect"/>
+                <text x="14" y="25" fill="var(--ink-1)" font-size="12.5" font-weight="600">SDK Ring Buffer</text>
+                <text x="14" y="44" fill="var(--ink-3)" font-size="11" font-family="JetBrains Mono" id="svgRingSub">4,096 cap · OK-first</text>
+                <rect x="14" y="57" width="136" height="5" rx="2.5" fill="var(--bg-3)"/>
+                <rect x="14" y="57" width="18" height="5" rx="2.5" fill="var(--indigo)" id="svgRingBar"/>
+              </g>
+
+              <!-- Node 2: VPC Scrubber -->
+              <g transform="translate(265, 84)">
+                <rect width="190" height="82" rx="9" fill="var(--bg-2)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                <text x="16" y="25" fill="var(--ink-1)" font-size="12.5" font-weight="600">Inline VPC Scrubber</text>
+                <text x="16" y="44" fill="var(--ink-3)" font-size="11" font-family="JetBrains Mono">Regex + Entropy &gt; 4.5</text>
+                <text x="16" y="65" fill="var(--emerald)" font-size="10.5" font-family="JetBrains Mono">0 raw PII persisted</text>
+              </g>
+
+              <!-- Node 3: Tail-Sampler Gate -->
+              <g transform="translate(525, 84)">
+                <rect width="170" height="82" rx="9" fill="var(--bg-2)" stroke="var(--indigo)" stroke-width="1.4"/>
+                <text x="14" y="25" fill="var(--ink-1)" font-size="12.5" font-weight="600">Tail-Sampler Gate</text>
+                <text x="14" y="44" fill="var(--ink-2)" font-size="11" font-family="JetBrains Mono">100% Errors &amp; Loops</text>
+                <text x="14" y="63" fill="var(--ink-3)" font-size="10.5" font-family="JetBrains Mono">5% SHA-256 baseline</text>
+              </g>
+
+              <!-- Output Branch 1: Hot OLAP -->
+              <g transform="translate(855, 26)">
+                <rect width="198" height="60" rx="8" fill="var(--bg-2)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                <circle cx="16" cy="22" r="4" fill="#10b981"/>
+                <text x="28" y="26" fill="var(--ink-1)" font-size="12" font-weight="600">Hot Analytical Store</text>
+                <text x="16" y="45" fill="var(--ink-3)" font-size="10.5" font-family="JetBrains Mono">ClickHouse / DuckDB · 260B</text>
+              </g>
+
+              <!-- Output Branch 2: Cold Blobs -->
+              <g transform="translate(855, 95)">
+                <rect width="198" height="60" rx="8" fill="var(--bg-2)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                <circle cx="16" cy="22" r="4" fill="#6366f1"/>
+                <text x="28" y="26" fill="var(--ink-1)" font-size="12" font-weight="600">Cold S3 Payload Blobs</text>
+                <text x="16" y="45" fill="var(--ink-3)" font-size="10.5" font-family="JetBrains Mono">SHA-256 gzip · Deduped</text>
+              </g>
+
+              <!-- Output Branch 3: Shed -->
+              <g transform="translate(855, 164)">
+                <rect width="198" height="60" rx="8" fill="var(--bg-1)" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 3"/>
+                <circle cx="16" cy="22" r="4" fill="var(--ink-3)"/>
+                <text x="28" y="26" fill="var(--ink-2)" font-size="12" font-weight="500">95% Healthy Shed</text>
+                <text x="16" y="45" fill="var(--ink-3)" font-size="10.5" font-family="JetBrains Mono">Dropped off storage ($0)</text>
+              </g>
+            </svg>
           </div>
         </div>
 
-        <div class="grid-2">
-          <!-- Full Exgentic Benchmark Rollup -->
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title">Full 232 MB `Exgentic/agent-llm-traces-v2` DuckDB Benchmark Breakdown</div>
-              <span class="badge badge-info" id="duckdbLatencyBadge">DuckDB Scan: 84 ms</span>
+        <div class="split-2">
+          <!-- Benchmark Suite Breakdown -->
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header">
+              <span class="panel-title">Exgentic Multi-Step Corpus Breakdown (10,056 Runs)</span>
+              <span class="mono" style="font-size:11px; color:var(--ink-3);" id="duckScanLabel">DuckDB Scan: 171 ms</span>
             </div>
-            <table class="data-table">
+            <table class="clean-table">
               <thead>
                 <tr>
-                  <th>Benchmark Suite</th>
-                  <th>Agent Runs</th>
-                  <th>Ground-Truth Pass</th>
+                  <th>Benchmark</th>
+                  <th>Runs</th>
+                  <th>Pass Rate</th>
                   <th>Avg Steps</th>
-                  <th>p95 Duration</th>
-                  <th>Avg Run Cost</th>
+                  <th>p95 Latency</th>
+                  <th>Avg Cost</th>
                 </tr>
               </thead>
-              <tbody id="benchmarkTableBody"></tbody>
+              <tbody id="benchBody"></tbody>
             </table>
           </div>
 
-          <!-- Inline PII & High-Entropy Secret Scrubber Sandbox -->
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title">Inline VPC Scrubber &amp; Loop Detector Testbench</div>
-              <span class="badge badge-err">H(s) &gt; 4.5 bits</span>
+          <!-- Interactive Scrubber Sandbox -->
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header">
+              <span class="panel-title">Live Scrubber</span>
+              <div class="seg-bar">
+                <button type="button" class="seg-btn active" onclick="setScrubPreset('pii', this)">PII + Key</button>
+                <button type="button" class="seg-btn" onclick="setScrubPreset('loop', this)">Loop</button>
+                <button type="button" class="seg-btn" onclick="setScrubPreset('err', this)">Error</button>
+              </div>
             </div>
-            <div style="display:flex; gap:8px; margin-bottom:8px;">
-              <select id="ingestModeSelect" style="width:52%">
-                <option value="pii_and_anomaly">PII + High-Entropy API Secret</option>
-                <option value="infinite_loop">&gt;=3x Identical Tool Retry Loop</option>
-                <option value="tool_error">Upstream Tool Timeout (ERROR)</option>
-              </select>
-              <button type="button" class="btn btn-primary" style="width:48%; justify-content:center;" onclick="runLiveIngestSandbox()">
-                Ingest &amp; Scrub Span
-              </button>
-            </div>
-            <textarea id="ingestPromptInput" rows="3" class="mono">Customer rahul.verma@netflix-corp.io (SSN 412-88-9012, +1-415-992-0192) passed token sk-ProdSecretKey9988776655AaBbCcDdEe to refund_order.</textarea>
-            <div id="ingestSandboxOutput" class="blob-drawer" style="margin-top:10px; font-size:12px;">
-              <div style="color:var(--text-muted)">Click <strong>Ingest &amp; Scrub Span</strong> to execute streaming regex + Shannon entropy scrubbing and tail-sampling classification.</div>
+            <div class="panel-body">
+              <textarea id="scrubInput" rows="4" class="mono" style="margin-bottom:10px;">Customer rahul.verma@netflix-corp.io (SSN 412-88-9012, +1-415-992-0192) passed key sk-ProdSecretKey9988776655AaBbCcDdEe to refund_order.</textarea>
+              <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+                <button type="button" class="btn-primary" onclick="runIngestTest()">Ingest &amp; Scrub Span</button>
+              </div>
+              <div class="result-box" id="scrubResultBox">
+                <span style="color:var(--ink-3)">Run a live span through the ring buffer, PII/entropy scrubber, and tail sampler.</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 2: PERFETTO TRACE WATERFALL -->
-      <section class="tab-panel" id="panel-waterfall">
-        <div class="section-header">
+      <!-- VIEW 2: TRACE WATERFALL -->
+      <section class="view" id="view-waterfall">
+        <div class="page-head">
           <div>
-            <h1 class="section-title">Perfetto-Style Multi-Span Trace Waterfall &amp; Cold-Blob Decompressor</h1>
-            <p class="section-sub">Inspect real parent-child OTel `gen_ai.*` span hierarchies, TTFT markers, loop aborts, and lazy-hydrated `SHA-256` payload blobs.</p>
+            <h1 class="page-title">Trace Waterfall</h1>
+            <p class="page-desc">Parent-child span execution timeline, time-to-first-token pins, and content-addressed cold payload inspection.</p>
           </div>
-          <div class="mono" style="font-size:12px; color:var(--text-secondary)" id="selectedTraceMeta">Select any trace to inspect</div>
+          <div class="mono" style="font-size:12px; color:var(--ink-2); white-space:nowrap; flex-shrink:0;" id="wfHeaderMeta"></div>
         </div>
 
-        <div class="waterfall-shell">
-          <div class="trace-list-pane">
-            <div class="trace-filter-bar" id="traceFilterBar">
-              <button class="chip active" onclick="filterTraces('all', this)">All Retained</button>
-              <button class="chip" onclick="filterTraces('error', this)">Errors</button>
-              <button class="chip" onclick="filterTraces('loop', this)">Loops</button>
-              <button class="chip" onclick="filterTraces('swebench', this)">SWE-bench</button>
-              <button class="chip" onclick="filterTraces('tau2', this)">tau2-bench</button>
+        <div class="wf-grid">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header" style="padding:10px 12px;">
+              <div class="seg-bar" id="wfFilterBar" style="width:100%;">
+                <button class="seg-btn active" onclick="filterTraces('all', this)">All</button>
+                <button class="seg-btn" onclick="filterTraces('error', this)">Errors</button>
+                <button class="seg-btn" onclick="filterTraces('loop', this)">Loops</button>
+                <button class="seg-btn" onclick="filterTraces('swebench', this)">SWE</button>
+                <button class="seg-btn" onclick="filterTraces('tau2', this)">tau2</button>
+              </div>
             </div>
-            <div class="trace-items" id="traceListContainer"></div>
+            <div class="trace-list-scroll" id="wfTraceList"></div>
           </div>
 
-          <div class="gantt-pane">
-            <div class="gantt-ruler">
-              <div style="padding-left:6px; font-weight:600;">Span / Operation (`gen_ai.*`)</div>
-              <div class="gantt-ticks mono" id="ganttRulerTicks">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="wf-ruler">
+              <span style="font-weight:500; color:var(--ink-2);">Operation / Tool</span>
+              <div class="wf-ticks mono" id="wfTicks">
                 <span>0 ms</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
               </div>
             </div>
-            <div class="gantt-rows-wrap" id="ganttRowsWrap">
-              <div class="gantt-crosshair" id="ganttCrosshair">
-                <span class="gantt-crosshair-tag mono" id="ganttCrosshairTag">0 ms</span>
-              </div>
-              <div id="ganttRowsContainer"></div>
+            <div class="wf-rows-area" id="wfRowsArea">
+              <div class="wf-cursor" id="wfCursor"><span class="wf-cursor-badge mono" id="wfCursorBadge">0 ms</span></div>
+              <div id="wfRowsBox"></div>
             </div>
-
-            <div class="blob-drawer" id="spanDetailDrawer">
-              <div style="color:var(--text-secondary)">Click any span bar above to decompress its content-addressed `blob://sha256/...` payload and inspect scrubbed `gen_ai.*` attributes.</div>
+            <div class="panel-body" style="border-top:1px solid var(--border); background:var(--bg-1);" id="wfSpanInspector">
+              <span style="color:var(--ink-3)">Select any span bar above to decompress its cold payload blob.</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 3: MOCK-MCP REPLAY & FAILURE CLUSTERS -->
-      <section class="tab-panel" id="panel-replay">
-        <div class="section-header">
+      <!-- VIEW 3: TRAJECTORY REPLAY -->
+      <section class="view" id="view-replay">
+        <div class="page-head">
           <div>
-            <h1 class="section-title">Deterministic Mock-MCP Trajectory Replay &amp; Failure Clustering</h1>
-            <p class="section-sub">Catch multi-step tool bloat, schema hallucinations, and skipped preconditions in GitHub Actions at $0 tool side-effect cost.</p>
+            <h1 class="page-title">Deterministic Trajectory Replay</h1>
+            <p class="page-desc">Mock-MCP tool replay keyed by canonical argument hashes, structural sequence diffing, and root-cause failure clustering.</p>
           </div>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <select id="replayFixtureSelect" style="width:230px;"></select>
-            <select id="replayMutationSelect" style="width:225px;">
-              <option value="schema_violation">Inject Hallucinated Tool Schema</option>
-              <option value="step_inflation">Inject +3 Redundant Step Bloat</option>
-              <option value="infinite_loop">Inject &gt;=3x Stuck Retry Loop</option>
-              <option value="premature_stop">Inject Premature Termination</option>
-              <option value="healthy_candidate">Healthy Candidate (Exact Match)</option>
-            </select>
-            <button type="button" class="btn btn-primary" onclick="executeReplayDiff()">Run Mock-MCP Diff</button>
+          <div class="head-actions">
+            <select id="replayFixtureSel" style="width:240px; height:32px; padding:0 10px;"></select>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">
-              <span>Structural Trajectory DAG Diff (Baseline Fixture vs. Candidate Prompt/Model)</span>
-              <span class="badge badge-err" id="replayGateBadge">REGRESSION BLOCKED</span>
+        <div class="panel">
+          <div class="panel-header">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="panel-title">Candidate Trajectory Gate</span>
+              <span class="tag tag-err" id="replayStatusTag">Regression</span>
             </div>
-            <div class="mono" style="font-size:12px;" id="replayMetricsSummary">Edit Distance: 2 · Alignment: 60%</div>
+            <div class="seg-bar">
+              <button class="seg-btn active" onclick="runMutation('schema_violation', this)">Schema Hallucination</button>
+              <button class="seg-btn" onclick="runMutation('step_inflation', this)">+3 Step Bloat</button>
+              <button class="seg-btn" onclick="runMutation('infinite_loop', this)">Stuck Retry Loop</button>
+              <button class="seg-btn" onclick="runMutation('premature_stop', this)">Premature Stop</button>
+              <button class="seg-btn" onclick="runMutation('healthy_candidate', this)">Exact Match</button>
+            </div>
           </div>
-          <div id="replayDiffStepsGrid" style="display:grid; gap:8px;"></div>
+          <div class="panel-body">
+            <div class="mono" style="font-size:12px; color:var(--ink-2); margin-bottom:12px;" id="replaySummaryLine"></div>
+            <div id="replayStepsList" style="display:grid; gap:6px;"></div>
+          </div>
         </div>
 
-        <div class="grid-equal">
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title">2D Root-Cause Failure Cluster Map (TF-IDF + k-means++)</div>
-              <span class="badge badge-info">28 Regressed Runs</span>
+        <div class="split-equal">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header">
+              <span class="panel-title">Root-Cause Failure Clusters (TF-IDF + k-means++)</span>
+              <span class="mono" style="font-size:11px; color:var(--ink-3);">28 Regressed Runs</span>
             </div>
-            <svg id="clusterScatterSvg" viewBox="0 0 540 300" style="width:100%; height:290px; background:var(--bg-canvas); border-radius:8px; border:1px solid var(--border-subtle);"></svg>
-            <div id="clusterHoverCaption" class="mono" style="margin-top:8px; font-size:11.5px; color:var(--text-secondary);">
-              Hover any trajectory node to inspect root-cause cluster &amp; failure rationale.
+            <div class="panel-body">
+              <svg id="clusterSvg" viewBox="0 0 540 260" style="width:100%; height:250px; display:block;"></svg>
+              <div id="clusterCaption" class="mono" style="margin-top:10px; font-size:11.5px; color:var(--ink-2);">
+                Hover any trajectory point to inspect its cluster assignment and rationale.
+              </div>
             </div>
           </div>
 
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title">Automated GitHub Pull Request Regression Comment</div>
-              <button type="button" class="btn" onclick="copyPrMarkdown()" id="copyPrBtn">Copy PR Markdown</button>
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header">
+              <span class="panel-title">GitHub Actions Pull Request Report</span>
+              <button type="button" class="ghost-btn" onclick="copyPrReport()" id="btnCopyPr">Copy Markdown</button>
             </div>
-            <pre class="code-block" id="prMarkdownPreview" style="max-height:295px;"></pre>
+            <div class="panel-body">
+              <pre class="code-pane" id="prReportBox" style="max-height:270px;"></pre>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 4: SELF-CALIBRATING JUDGE & REFLECTOR STUDIO -->
-      <section class="tab-panel" id="panel-judge">
-        <div class="section-header">
+      <!-- VIEW 4: JUDGE & REFLECTOR -->
+      <section class="view" id="view-judge">
+        <div class="page-head">
           <div>
-            <h1 class="section-title">Self-Calibrating Judge Lifecycle: Generator -&gt; Judge -&gt; Rationale Reflector</h1>
-            <p class="section-sub">Empirical ablation proving why rubric reflection on human reasoning traces beats 1-5 Likert and binary pass/fail optimization.</p>
+            <h1 class="page-title">Self-Calibrating Judge &amp; Reflector</h1>
+            <p class="page-desc">Generator, Judge, and Rationale Reflector lifecycle calibrated against 60 stratified multi-step golden runs.</p>
           </div>
-          <span class="badge badge-ok mono" style="font-size:12px; padding:5px 10px;">Golden Set: 60 Stratified HF Runs</span>
         </div>
 
-        <div class="grid-2">
-          <!-- 3-Way Ablation Bars -->
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title">Cohen&apos;s Kappa Alignment Progression Across Calibration Regimes</div>
-              <span class="badge badge-ok">Target kappa &gt;= 0.80</span>
+        <div class="split-2">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Calibration Ablation (Cohen&apos;s κ vs. Human Ground Truth)</span>
+              <span class="tag tag-ok">Target κ ≥ 0.80</span>
             </div>
-            <div id="ablationBarsContainer"></div>
-
-            <div style="margin-top:16px; border-top:1px solid var(--border-subtle); padding-top:12px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <span style="font-weight:600; font-size:13px;">Versioned Rubric Lineage (Reflector Diffs)</span>
-                <div style="display:flex; gap:5px;" id="rubricVersionBtns"></div>
+            <div class="panel-body">
+              <div id="ablationList"></div>
+              <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <span style="font-weight:600; font-size:12.5px;">Rubric Version Lineage</span>
+                  <div class="seg-bar" id="rubricSegBar"></div>
+                </div>
+                <div class="result-box" id="rubricDetailBox"></div>
               </div>
-              <div id="rubricClauseBox" class="blob-drawer" style="margin-top:6px;"></div>
             </div>
           </div>
 
-          <!-- Live Amazon Bedrock Judge + Reflector Runner -->
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title">Live Amazon Bedrock Judge (`Nova Micro`) + Reflector (`Nova Lite`)</div>
-              <button type="button" class="btn btn-primary" id="runBedrockBtn" onclick="invokeLiveBedrockJudge()">
-                Run Live Bedrock Eval
-              </button>
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Live Bedrock Judge &amp; Reflector</span>
+              <button type="button" class="btn-primary" id="btnLiveBedrock" onclick="runBedrockLive()">Evaluate on Bedrock</button>
             </div>
-            <label style="font-size:11px; color:var(--text-muted); font-weight:600;">AGENT TRAJECTORY SUMMARY</label>
-            <textarea id="bedrockTraceInput" rows="3" style="margin:4px 0 8px;">[tau2_retail / claude-opus-4-5] Agent invoked refund_order(order_id='W99281') at step 2 without calling get_order_eligibility first; user policy requires 30-day window check.</textarea>
-            <label style="font-size:11px; color:var(--text-muted); font-weight:600;">HUMAN GROUND-TRUTH RATIONALE (FOR REFLECTOR)</label>
-            <textarea id="bedrockRationaleInput" rows="2" style="margin:4px 0 8px;">Violated read-before-write policy invariant: mutating refund tool executed prior to eligibility lookup.</textarea>
-            <div id="bedrockLiveResult" class="blob-drawer" style="font-size:12px;">
-              <span style="color:var(--text-secondary)">Click <strong>Run Live Bedrock Eval</strong> to execute real `bedrock-runtime` Converse calls for Judge scoring and Reflector rubric synthesis.</span>
+            <div class="panel-body">
+              <div style="font-size:11px; font-weight:500; color:var(--ink-3); margin-bottom:4px;">Trace Summary</div>
+              <textarea id="judgeTraceTxt" rows="4" style="margin-bottom:10px;">[tau2_retail / claude-opus-4-5] Agent invoked refund_order(order_id='W99281') at step 2 without calling get_order_eligibility first; policy requires 30-day window verification.</textarea>
+              <div style="font-size:11px; font-weight:500; color:var(--ink-3); margin-bottom:4px;">Human Ground-Truth Rationale</div>
+              <textarea id="judgeRationaleTxt" rows="2" style="margin-bottom:12px;">Violated read-before-write policy invariant: mutating refund tool executed prior to eligibility lookup.</textarea>
+              <div class="result-box" id="bedrockOutBox">
+                <span style="color:var(--ink-3)">Invoke Amazon Nova Micro (Judge) and Nova Lite (Reflector) to score the trace and synthesize a generalizable rubric clause.</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Stratified Weekly HITL Drift Monitor -->
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">
-              <span>Weekly 2% Stratified Human-in-the-Loop (HITL) Judge-Drift Review Queue</span>
-              <span class="badge badge-warn" id="hitlAlertBadge">CHECKING KAPPA</span>
+        <div class="panel" style="margin-bottom:0;">
+          <div class="panel-header">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="panel-title">Weekly 2% Stratified HITL Drift Queue</span>
+              <span class="tag tag-warn" id="hitlTag">Evaluating</span>
             </div>
-            <div class="mono" id="hitlRollingStats">Rolling 7d kappa: 0.750 (Threshold: 0.800)</div>
+            <span class="mono" style="font-size:11.5px; color:var(--ink-2);" id="hitlKappaTxt"></span>
           </div>
-          <table class="data-table">
+          <table class="clean-table">
             <thead>
               <tr>
-                <th>Golden Item</th>
+                <th>Item ID</th>
                 <th>Benchmark / Model</th>
-                <th>Judge Verdict</th>
-                <th>Human Ground Truth</th>
-                <th>Rationale Excerpt</th>
-                <th>Operator Action</th>
+                <th>Judge</th>
+                <th>Human</th>
+                <th>Rationale</th>
+                <th>Calibrate</th>
               </tr>
             </thead>
-            <tbody id="hitlQueueBody"></tbody>
+            <tbody id="hitlBody"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- TAB 5: STATISTICAL DRIFT & SHADOW GATEWAY -->
-      <section class="tab-panel" id="panel-drift">
-        <div class="section-header">
+      <!-- VIEW 5: DRIFT & SHADOW GATEWAY -->
+      <section class="view" id="view-drift">
+        <div class="page-head">
           <div>
-            <h1 class="section-title">Statistical Drift (`PSI`, `KS`, `ECE`) &amp; VPC Shadow-Traffic AI Gateway</h1>
-            <p class="section-sub">Unified classical ML feature/calibration drift curves paired with safe 5% live candidate model shadow routing.</p>
+            <h1 class="page-title">Statistical Drift &amp; Shadow AI Gateway</h1>
+            <p class="page-desc">Distribution shift detection (PSI, exact two-sample KS, 10-bin ECE) and 5% live shadow evaluation routing.</p>
           </div>
         </div>
 
-        <div class="grid-3">
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title">Feature Drift (10-Bin PSI)</div>
-              <span class="badge badge-err mono" id="psiBadge">PSI: 0.42</span>
+        <div class="split-3" style="margin-bottom:18px;">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header">
+              <span class="panel-title">Context Token Shift (PSI)</span>
+              <span class="tag tag-err" id="psiTag">PSI 0.00</span>
             </div>
-            <svg id="psiChartSvg" viewBox="0 0 360 190" style="width:100%; height:185px;"></svg>
-            <div class="kpi-foot" style="margin-top:6px;">Context token shift: `tau2` baseline vs. `swebench`</div>
+            <div class="panel-body">
+              <svg id="svgPsi" viewBox="0 0 340 175" style="width:100%; height:165px; display:block;"></svg>
+            </div>
           </div>
-
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title">2-Sample KS Empirical CDF</div>
-              <span class="badge badge-warn mono" id="ksBadge">D = 0.38</span>
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header">
+              <span class="panel-title">Latency Empirical CDF (KS)</span>
+              <span class="tag tag-warn" id="ksTag">D = 0.00</span>
             </div>
-            <svg id="ksChartSvg" viewBox="0 0 360 190" style="width:100%; height:185px;"></svg>
-            <div class="kpi-foot" style="margin-top:6px;" id="ksFootText">Exact supremum vertical CDF gap</div>
+            <div class="panel-body">
+              <svg id="svgKs" viewBox="0 0 340 175" style="width:100%; height:165px; display:block;"></svg>
+            </div>
           </div>
-
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title">10-Bin ECE Calibration</div>
-              <span class="badge badge-info mono" id="eceBadge">ECE = 0.052</span>
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header">
+              <span class="panel-title">Confidence Calibration (ECE)</span>
+              <span class="tag tag-neutral" id="eceTag">ECE 0.00</span>
             </div>
-            <svg id="eceChartSvg" viewBox="0 0 360 190" style="width:100%; height:185px;"></svg>
-            <div class="kpi-foot" style="margin-top:6px;">Delayed ground-truth reliability curve vs. ideal diagonal</div>
+            <div class="panel-body">
+              <svg id="svgEce" viewBox="0 0 340 175" style="width:100%; height:165px; display:block;"></svg>
+            </div>
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title">Async 5% Shadow-Traffic Evaluation (`claude-sonnet-4-6` vs. `nova-lite-v1:0`)</div>
-              <span class="badge badge-warn" id="gatewayRolloutBadge">HOLD ON REGRESSION</span>
+        <div class="split-2">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header">
+              <span class="panel-title">5% Asynchronous Shadow Evaluation</span>
+              <span class="tag tag-warn" id="gwGateTag">Hold</span>
             </div>
-            <table class="data-table">
+            <table class="clean-table">
               <thead>
                 <tr>
-                  <th>Req ID</th>
+                  <th>Request</th>
                   <th>Team</th>
                   <th>Primary</th>
                   <th>Candidate</th>
-                  <th>Latency Delta</th>
-                  <th>Cost Saved</th>
+                  <th>Latency</th>
+                  <th>Savings</th>
                 </tr>
               </thead>
-              <tbody id="shadowEvalBody"></tbody>
+              <tbody id="gwShadowBody"></tbody>
             </table>
           </div>
 
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title">VPC Gateway Proxy &amp; Per-Team Budget Enforcer</div>
-              <span class="badge badge-ok">0 Raw PII Leaked</span>
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header">
+              <span class="panel-title">VPC Proxy &amp; Team Token Budgets</span>
+              <span class="tag tag-ok">VPC Scrub Active</span>
             </div>
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
-              <select id="gwTeamSelect">
-                <option value="playback-triage">playback-triage ($25/d)</option>
-                <option value="member-support-agent">member-support-agent (Near Cap)</option>
-                <option value="catalog-enrichment">catalog-enrichment ($40/d)</option>
-                <option value="studio-eval-platform">studio-eval-platform ($50/d)</option>
-              </select>
-              <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-secondary);">
-                <input type="checkbox" id="gwOutageCheck" /> Simulate Primary 503 Fallback
-              </label>
+            <div class="panel-body">
+              <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:8px;">
+                <select id="gwTeamSel">
+                  <option value="playback-triage">playback-triage ($25/d cap)</option>
+                  <option value="member-support-agent">member-support-agent ($15/d cap)</option>
+                  <option value="catalog-enrichment">catalog-enrichment ($40/d cap)</option>
+                  <option value="studio-eval-platform">studio-eval-platform ($50/d cap)</option>
+                </select>
+                <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-2); padding:0 4px;">
+                  <input type="checkbox" id="gwOutageChk" /> Primary 503
+                </label>
+              </div>
+              <div style="display:flex; gap:8px; margin-bottom:12px;">
+                <input type="text" id="gwPromptTxt" value="Check 504 spike for priya.nair@netflix-demo.org token sk-GatewaySecret9988776655AaBbCc" />
+                <button type="button" class="btn-primary" onclick="sendGatewayReq()">Route</button>
+              </div>
+              <div class="result-box" id="gwOutBox" style="margin-bottom:12px;">
+                <span style="color:var(--ink-3)">Route a live request to verify inline PII redaction, budget enforcement, and shadow scoring.</span>
+              </div>
+              <div id="gwTeamBars"></div>
             </div>
-            <div style="display:flex; gap:8px; margin-bottom:10px;">
-              <input type="text" id="gwPromptInput" value="Diagnose 504 spike for subscriber priya.nair@netflix-demo.org key sk-GatewaySecret9988776655AaBbCc" />
-              <button type="button" class="btn btn-primary" style="white-space:nowrap;" onclick="routeGatewayRequest()">Route &amp; Mirror</button>
-            </div>
-            <div id="gwRouteResult" class="blob-drawer" style="margin-bottom:10px; font-size:12px;">
-              Route a request to verify inline VPC redaction, budget downgrade, and 5% shadow eval scoring.
-            </div>
-            <div id="gwBudgetsList"></div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 6: EXCALIDRAW ARCHITECTURE & 100X SCALE -->
-      <section class="tab-panel" id="panel-rfc">
-        <div class="section-header">
+      <!-- VIEW 6: EXCALIDRAW ARCHITECTURE & 100X SCALE -->
+      <section class="view" id="view-rfc">
+        <div class="page-head">
           <div>
-            <h1 class="section-title">Excalidraw System Architecture &amp; 100x Volume Scale Simulator</h1>
-            <p class="section-sub">Drag to pan and scroll/click to zoom the hand-drawn Excalidraw architecture board, or model cost &amp; bottlenecks up to 100M runs/day.</p>
+            <h1 class="page-title">System Architecture &amp; 100x Scale Model</h1>
+            <p class="page-desc">Interactive Excalidraw system whiteboard (drag to pan, scroll to zoom) and daily volume cost/bottleneck simulator.</p>
           </div>
         </div>
 
-        <div class="card" style="padding:12px;">
-          <div class="excali-viewport" id="excaliViewport">
-            <div class="excali-stage" id="excaliStage">
-              <img src="architecture.svg" alt="Excalidraw Architecture Diagram" id="excaliImg" />
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Excalidraw System Board</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button type="button" class="ghost-btn" onclick="zoomBoard(-0.12)">Zoom −</button>
+              <button type="button" class="ghost-btn" onclick="zoomBoard(0.12)">Zoom +</button>
+              <button type="button" class="ghost-btn" onclick="fitBoard()">Fit View</button>
+              <a class="ghost-btn" style="text-decoration:none;" href="architecture.excalidraw" download="tracepulse-architecture.excalidraw">Download .excalidraw</a>
             </div>
-            <div class="excali-toolbar">
-              <button type="button" onclick="zoomExcali(0.14)">Zoom +</button>
-              <button type="button" onclick="zoomExcali(-0.14)">Zoom -</button>
-              <button type="button" onclick="resetExcaliView()">Fit Board</button>
-              <a href="architecture.excalidraw" download="tracepulse-architecture.excalidraw">Download .excalidraw</a>
+          </div>
+          <div class="excali-frame" id="excaliVp">
+            <div class="excali-inner" id="excaliInner">
+              <img src="architecture.svg" alt="TracePulse Excalidraw Architecture" />
             </div>
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title">Interactive 100x Scale Cost &amp; Bottleneck Explorer</div>
-              <span class="badge badge-info mono" id="scaleRunsLabel">1,000,000 runs / day</span>
+        <div class="split-2">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header">
+              <span class="panel-title">100x Daily Volume &amp; Judge Cost Simulator</span>
+              <span class="mono" style="font-weight:600;" id="simVolTxt">1,000,000 runs / day</span>
             </div>
-            <input type="range" id="scaleSlider" min="5" max="8" step="0.05" value="6" oninput="updateScaleSimulator()" style="width:100%; margin:8px 0 14px;" />
-            <div class="grid-3" style="margin-bottom:12px;">
-              <div class="corpus-card">
-                <div class="kpi-label">Naive 100% Frontier Judge</div>
-                <div class="mono" style="font-size:17px; font-weight:700; color:var(--accent-rose); margin-top:4px;" id="simNaiveCost">$6,900 / d</div>
+            <div class="panel-body">
+              <input type="range" id="simSlider" min="5" max="8" step="0.05" value="6" oninput="updateSim()" style="width:100%; accent-color:var(--indigo); margin-bottom:16px;" />
+              <div class="split-3" style="margin-bottom:14px;">
+                <div class="result-box">
+                  <div style="font-size:11px; color:var(--ink-3);">100% Frontier Judge</div>
+                  <div class="mono" style="font-size:17px; font-weight:600; margin-top:3px;" id="simFrontier">$6,900/d</div>
+                </div>
+                <div class="result-box">
+                  <div style="font-size:11px; color:var(--ink-3);">Tiered Nova Micro</div>
+                  <div class="mono" style="font-size:17px; font-weight:600; color:var(--emerald); margin-top:3px;" id="simTiered">$8.90/d</div>
+                </div>
+                <div class="result-box">
+                  <div style="font-size:11px; color:var(--ink-3);">Collector Rate</div>
+                  <div class="mono" style="font-size:17px; font-weight:600; margin-top:3px;" id="simRate">93 spans/s</div>
+                </div>
               </div>
-              <div class="corpus-card">
-                <div class="kpi-label">Tail-Sampled Nova Micro</div>
-                <div class="mono" style="font-size:17px; font-weight:700; color:var(--accent-emerald); margin-top:4px;" id="simCalibratedCost">$8.90 / d</div>
-              </div>
-              <div class="corpus-card">
-                <div class="kpi-label">Ingest Throughput</div>
-                <div class="mono" style="font-size:17px; font-weight:700; color:var(--accent-cyan); margin-top:4px;" id="simSpansPerSec">93 spans/s</div>
-              </div>
+              <div class="result-box" id="simNotes" style="line-height:1.6;"></div>
             </div>
-            <div id="simBottleneckBox" class="blob-drawer" style="font-size:12.5px;"></div>
           </div>
 
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title">Production Hot Analytical Schema (ClickHouse `MergeTree`)</div>
-              <span class="badge badge-ok">Partitioned Daily</span>
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header">
+              <span class="panel-title">ClickHouse Analytical Span Store DDL</span>
+              <span class="tag tag-neutral">MergeTree</span>
             </div>
-            <pre class="code-block" id="clickhouseDdlBox" style="max-height:240px;"></pre>
+            <div class="panel-body">
+              <pre class="code-pane" id="ddlPane" style="max-height:220px;"></pre>
+            </div>
           </div>
         </div>
       </section>
@@ -1339,825 +1439,712 @@
   </div>
 
   <!-- Command Palette -->
-  <div class="cmd-backdrop" id="cmdBackdrop" onclick="if(event.target===this)toggleCmdModal()">
-    <div class="cmd-modal">
-      <div style="padding:12px 14px; font-size:12px; color:var(--text-muted); font-weight:600;">QUICK WORKBENCH NAVIGATION</div>
-      <button class="cmd-item" onclick="switchTab('pipeline');toggleCmdModal()"><span>1. Streaming Telemetry &amp; Backpressure Physics</span><span class="kbd">1</span></button>
-      <button class="cmd-item" onclick="switchTab('waterfall');toggleCmdModal()"><span>2. Perfetto Trace Waterfall &amp; Cold-Blob Inspector</span><span class="kbd">2</span></button>
-      <button class="cmd-item" onclick="switchTab('replay');toggleCmdModal()"><span>3. Deterministic Mock-MCP Replay &amp; Failure Clusters</span><span class="kbd">3</span></button>
-      <button class="cmd-item" onclick="switchTab('judge');toggleCmdModal()"><span>4. Self-Calibrating Judge &amp; Live Bedrock Reflector</span><span class="kbd">4</span></button>
-      <button class="cmd-item" onclick="switchTab('drift');toggleCmdModal()"><span>5. Statistical Drift (PSI/KS/ECE) &amp; Shadow Gateway</span><span class="kbd">5</span></button>
-      <button class="cmd-item" onclick="switchTab('rfc');toggleCmdModal()"><span>6. Excalidraw Architecture Board &amp; 100x Simulator</span><span class="kbd">6</span></button>
+  <div class="modal-bg" id="cmdModal" onclick="if(event.target===this)toggleModal()">
+    <div class="modal-card">
+      <div style="padding:11px 14px; font-size:11px; font-weight:600; color:var(--ink-3); letter-spacing:0.05em;">JUMP TO VIEW</div>
+      <button class="modal-item" onclick="switchTab('pipeline');toggleModal()"><span>Telemetry Pipeline</span><span class="kbd">1</span></button>
+      <button class="modal-item" onclick="switchTab('waterfall');toggleModal()"><span>Trace Waterfall</span><span class="kbd">2</span></button>
+      <button class="modal-item" onclick="switchTab('replay');toggleModal()"><span>Trajectory Replay</span><span class="kbd">3</span></button>
+      <button class="modal-item" onclick="switchTab('judge');toggleModal()"><span>Judge &amp; Reflector</span><span class="kbd">4</span></button>
+      <button class="modal-item" onclick="switchTab('drift');toggleModal()"><span>Drift &amp; Shadow Gateway</span><span class="kbd">5</span></button>
+      <button class="modal-item" onclick="switchTab('rfc');toggleModal()"><span>Architecture &amp; 100x Scale</span><span class="kbd">6</span></button>
     </div>
   </div>
 
   <script>
-    const STATE = {
+    const S = {
       tab: 'pipeline',
       theme: 'dark',
       brand: 'TracePulse',
       traceId: '',
-      collectorOutage: false,
-      ringBuffered: 18,
-      shedCount: 1420,
-      keptAnomalyCount: 312,
+      outage: false,
+      scrubMode: 'pii_and_anomaly',
+      ringCount: 14,
+      shedTotal: 1420,
+      keptTotal: 312,
       overview: null,
-      allTraces: [],
-      selectedRubricIdx: 2,
-      excali: { scale: 0.62, x: 18, y: 12, dragging: false, startX: 0, startY: 0 }
+      traces: [],
+      rubricIdx: 2,
+      board: { scale: 0.65, x: 16, y: 12, drag: false, sx: 0, sy: 0 }
     };
 
-    function parseHashState() {
-      const raw = window.location.hash.replace(/^#/, '');
-      const params = new URLSearchParams(raw);
-      if (params.get('tab')) STATE.tab = params.get('tab');
-      if (params.get('theme')) STATE.theme = params.get('theme');
-      if (params.get('brand')) STATE.brand = params.get('brand');
-      if (params.get('trace')) STATE.traceId = params.get('trace');
+    function readHash() {
+      const p = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      if (p.get('tab')) S.tab = p.get('tab');
+      if (p.get('theme')) S.theme = p.get('theme');
+      if (p.get('brand')) S.brand = p.get('brand');
+      if (p.get('trace')) S.traceId = p.get('trace');
     }
 
-    function writeHashState() {
-      const params = new URLSearchParams();
-      params.set('tab', STATE.tab);
-      params.set('theme', STATE.theme);
-      params.set('brand', STATE.brand);
-      if (STATE.traceId) params.set('trace', STATE.traceId);
-      history.replaceState(null, '', '#' + params.toString());
+    function syncHash() {
+      const p = new URLSearchParams();
+      p.set('tab', S.tab);
+      p.set('theme', S.theme);
+      p.set('brand', S.brand);
+      if (S.traceId) p.set('trace', S.traceId);
+      history.replaceState(null, '', '#' + p.toString());
     }
 
-    function applyThemeAndBrand() {
-      document.documentElement.setAttribute('data-theme', STATE.theme);
-      document.getElementById('themeLabel').textContent = STATE.theme === 'dark' ? 'Light' : 'Dark';
-      document.getElementById('brandTitle').textContent = STATE.brand;
-      document.title = STATE.brand + ' — AI & ML Observability, Replay & Judge Calibration Workbench';
-      document.getElementById('brandBtnTracePulse').classList.toggle('active', STATE.brand === 'TracePulse');
-      document.getElementById('brandBtnAgentDen').classList.toggle('active', STATE.brand === 'AgentDen');
+    function applyChrome() {
+      document.documentElement.setAttribute('data-theme', S.theme);
+      document.getElementById('themeText').textContent = S.theme === 'dark' ? 'Light' : 'Dark';
+      document.getElementById('brandTitle').textContent = S.brand;
+      document.title = S.brand + ' — AI Observability & Evaluation Platform';
+      document.getElementById('btnBrandTP').classList.toggle('active', S.brand === 'TracePulse');
+      document.getElementById('btnBrandAD').classList.toggle('active', S.brand === 'AgentDen');
     }
 
-    function setBrand(name) {
-      STATE.brand = name;
-      applyThemeAndBrand();
-      writeHashState();
-    }
-
+    function setBrand(b) { S.brand = b; applyChrome(); syncHash(); }
     function toggleTheme() {
-      STATE.theme = STATE.theme === 'dark' ? 'light' : 'dark';
-      applyThemeAndBrand();
-      writeHashState();
-      if (STATE.overview) {
-        renderDriftCharts(STATE.overview.drift);
-        renderClusterScatter(STATE.overview.replay.clusters);
+      S.theme = S.theme === 'dark' ? 'light' : 'dark';
+      applyChrome();
+      syncHash();
+      if (S.overview) {
+        drawDriftCharts(S.overview.drift);
+        drawClusters(S.overview.replay.clusters);
       }
     }
 
-    function switchTab(tabId) {
-      STATE.tab = tabId;
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabId));
-      writeHashState();
-      if (tabId === 'rfc') setTimeout(resetExcaliView, 40);
+    function switchTab(t) {
+      S.tab = t;
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.tab === t));
+      document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === 'view-' + t));
+      syncHash();
+      if (t === 'rfc') setTimeout(fitBoard, 30);
     }
 
-    function toggleCmdModal() {
-      document.getElementById('cmdBackdrop').classList.toggle('open');
-    }
+    function toggleModal() { document.getElementById('cmdModal').classList.toggle('open'); }
 
     window.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        toggleCmdModal();
-        return;
-      }
-      if (e.key === 'Escape') {
-        document.getElementById('cmdBackdrop').classList.remove('open');
-        return;
-      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); toggleModal(); return; }
+      if (e.key === 'Escape') { document.getElementById('cmdModal').classList.remove('open'); return; }
       const tag = (e.target && e.target.tagName) || '';
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      const map = { '1': 'pipeline', '2': 'waterfall', '3': 'replay', '4': 'judge', '5': 'drift', '6': 'rfc' };
-      if (map[e.key]) switchTab(map[e.key]);
+      const m = { '1': 'pipeline', '2': 'waterfall', '3': 'replay', '4': 'judge', '5': 'drift', '6': 'rfc' };
+      if (m[e.key]) switchTab(m[e.key]);
     });
 
-    function escHtml(str) {
-      return String(str == null ? '' : str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function fmtRedacted(s) {
+      return esc(s).replace(/\[REDACTED:[A-Z_]+\]/g, m => `<span class="redact-chip">${m}</span>`);
     }
 
-    function highlightRedactions(text) {
-      return escHtml(text).replace(/\[REDACTED:[A-Z_]+\]/g, (m) => `<span class="redacted-tok">${m}</span>`);
-    }
-
-    /* 60fps Canvas Telemetry Stream Physics */
-    const particles = [];
-    function spawnParticle(forceAnomaly) {
+    /* Smooth SVG Path-Guided Comet Animation */
+    const comets = [];
+    function spawnComet(forceAnomaly) {
       const r = Math.random();
-      let kind = 'ok';
-      if (forceAnomaly) {
-        kind = Math.random() < 0.55 ? 'error' : 'loop';
-      } else if (r < 0.12) {
-        kind = 'error';
-      } else if (r < 0.20) {
-        kind = 'loop';
-      }
-      const keptBaseline = Math.random() < 0.08;
-      particles.push({
-        x: 30,
-        y: 116 + (Math.random() - 0.5) * 44,
-        vx: 2.3 + Math.random() * 1.1,
-        kind,
-        kept: kind !== 'ok' || keptBaseline,
-        droppedAtSampler: false,
-        alpha: 1,
-        vy: 0
+      const anomaly = forceAnomaly || r < 0.24;
+      const err = anomaly && Math.random() < 0.55;
+      const branch = anomaly ? (Math.random() < 0.6 ? 'hot' : 'cold') : (Math.random() < 0.08 ? 'hot' : 'shed');
+      comets.push({
+        leg: 0, // 0: stage1, 1: stage2, 2: branch
+        t: 0,
+        speed: 0.022 + Math.random() * 0.01,
+        anomaly,
+        color: err ? '#ef4444' : (anomaly ? '#f59e0b' : '#6366f1'),
+        branch
       });
     }
 
-    function initTelemetryCanvas() {
-      const canvas = document.getElementById('telemetryCanvas');
-      const ctx = canvas.getContext('2d');
-      let frame = 0;
+    function startSvgTopologyLoop() {
+      const p1 = document.getElementById('pathStage1');
+      const p2 = document.getElementById('pathStage2');
+      const bHot = document.getElementById('pathBranchHot');
+      const bCold = document.getElementById('pathBranchCold');
+      const bShed = document.getElementById('pathBranchShed');
+      const layer = document.getElementById('svgParticlesLayer');
+      let tickCount = 0;
 
-      function resize() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        canvas.width = Math.max(600, rect.width * window.devicePixelRatio);
-        canvas.height = 232 * window.devicePixelRatio;
-      }
-      window.addEventListener('resize', resize);
-      resize();
+      function step() {
+        tickCount++;
+        if (tickCount % 10 === 0 && comets.length < 38) spawnComet(false);
 
-      function tick() {
-        frame++;
-        if (frame % 7 === 0) spawnParticle(false);
-
-        const dpr = window.devicePixelRatio || 1;
-        const W = canvas.width / dpr;
-        const H = canvas.height / dpr;
-        ctx.save();
-        ctx.scale(dpr, dpr);
-        ctx.clearRect(0, 0, W, H);
-
-        const isLight = STATE.theme === 'light';
-        const stages = [
-          { x: W * 0.09, title: 'SDK Hot Path', sub: '<0.05ms p99' },
-          { x: W * 0.28, title: 'Ring Buffer', sub: STATE.collectorOutage ? 'CIRCUIT OPEN' : '4,096 cap' },
-          { x: W * 0.50, title: 'PII + Entropy', sub: 'H(s) > 4.5' },
-          { x: W * 0.72, title: 'Tail Sampler', sub: '100% Err / 5% OK' },
-          { x: W * 0.91, title: 'OLAP + S3 Blobs', sub: 'SHA-256 gzip' }
-        ];
-
-        // Guide backbone
-        ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.12)' : 'rgba(148,163,184,0.16)';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(stages[0].x, H * 0.5);
-        ctx.lineTo(stages[4].x, H * 0.5);
-        ctx.stroke();
-
-        // Update & draw particles
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          if (STATE.collectorOutage && p.x > stages[1].x - 18 && p.x < stages[1].x + 22) {
-            if (p.kind === 'ok') {
-              p.vy += 0.22;
-              p.y += p.vy;
-              p.alpha -= 0.035;
-            } else {
-              // Error/Loop spans held safely in priority ring buffer!
-              p.x = stages[1].x + Math.sin(frame * 0.08 + i) * 10;
+        let svgMarkup = '';
+        for (let i = comets.length - 1; i >= 0; i--) {
+          const c = comets[i];
+          if (S.outage && c.leg === 0 && c.t > 0.25) {
+            if (!c.anomaly) {
+              comets.splice(i, 1);
+              S.shedTotal++;
+              continue;
             }
-          } else {
-            p.x += p.vx;
-            if (!p.kept && p.x >= stages[3].x) {
-              p.droppedAtSampler = true;
-              p.vy += 0.18;
-              p.y += p.vy;
-              p.alpha -= 0.032;
-            }
-          }
-
-          if (p.x > W - 20 || p.alpha <= 0.02 || p.y > H + 15) {
-            if (p.droppedAtSampler) STATE.shedCount++;
-            else if (p.kind !== 'ok' && p.x > W - 25) STATE.keptAnomalyCount++;
-            particles.splice(i, 1);
+            // Hold priority anomaly spans in ring buffer during outage
+            const angle = (tickCount * 0.09 + i) % (Math.PI * 2);
+            const ox = 182 + Math.cos(angle) * 6;
+            const oy = 125 + Math.sin(angle) * 6;
+            svgMarkup += `<circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="4" fill="${c.color}"/>`;
             continue;
           }
 
-          const color = p.kind === 'error' ? '#f43f5e' : (p.kind === 'loop' ? '#f59e0b' : '#38bdf8');
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.fillStyle = color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.kind === 'ok' ? 3.3 : 4.8, 0, Math.PI * 2);
-          ctx.fill();
-          if (p.kind !== 'ok') {
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, 8.2, 0, Math.PI * 2);
-            ctx.stroke();
+          c.t += c.speed;
+          if (c.t >= 1) {
+            c.t = 0;
+            c.leg++;
+            if (c.leg > 2) {
+              if (c.branch === 'shed') S.shedTotal++; else S.keptTotal++;
+              comets.splice(i, 1);
+              continue;
+            }
+          }
+
+          const pathEl = c.leg === 0 ? p1 : (c.leg === 1 ? p2 : (c.branch === 'hot' ? bHot : (c.branch === 'cold' ? bCold : bShed)));
+          const totalLen = pathEl.getTotalLength();
+          const pt = pathEl.getPointAtLength(c.t * totalLen);
+          const op = (c.leg === 2 && c.branch === 'shed') ? (1 - c.t * 0.85) : 0.95;
+          const rad = c.anomaly ? 3.8 : 2.8;
+          svgMarkup += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${rad}" fill="${c.color}" opacity="${op.toFixed(2)}"/>`;
+          if (c.anomaly) {
+            svgMarkup += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="7.5" fill="${c.color}" opacity="0.16"/>`;
           }
         }
-        ctx.globalAlpha = 1;
+        layer.innerHTML = svgMarkup;
 
-        // Draw stage nodes
-        stages.forEach((st, idx) => {
-          const isBreaker = idx === 1 && STATE.collectorOutage;
-          ctx.fillStyle = isBreaker
-            ? (isLight ? '#ffe4e6' : '#2a1219')
-            : (isLight ? '#ffffff' : '#131722');
-          ctx.strokeStyle = isBreaker
-            ? '#f43f5e'
-            : (idx === 3 ? '#10b981' : (isLight ? '#cbd5e1' : 'rgba(255,255,255,0.16)'));
-          ctx.lineWidth = 1.5;
-          const bw = 122, bh = 58;
-          ctx.beginPath();
-          ctx.roundRect(st.x - bw / 2, H * 0.5 - bh / 2, bw, bh, 8);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.fillStyle = isLight ? '#0f172a' : '#f1f5f9';
-          ctx.font = '600 11.5px Inter, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(st.title, st.x, H * 0.5 - 4);
-
-          ctx.fillStyle = isBreaker ? '#f43f5e' : (isLight ? '#475569' : '#94a3b8');
-          ctx.font = '500 10.5px "JetBrains Mono", monospace';
-          ctx.fillText(st.sub, st.x, H * 0.5 + 14);
-        });
-
-        // Shed label
-        ctx.fillStyle = isLight ? '#64748b' : '#64748b';
-        ctx.font = '500 10.5px "JetBrains Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(
-          STATE.collectorOutage
-            ? 'Priority Eviction: Shedding OK spans -> 0 ERROR spans lost'
-            : '95% Healthy Baseline Shed Off Hot Store',
-          STATE.collectorOutage ? stages[1].x : stages[3].x,
-          H - 16
-        );
-
-        if (frame % 15 === 0) {
-          STATE.ringBuffered = STATE.collectorOutage ? Math.min(4096, STATE.ringBuffered + 64) : Math.max(12, STATE.ringBuffered - 90);
-          document.getElementById('canvasLiveCounters').textContent =
-            `Ring: ${STATE.ringBuffered.toLocaleString()} / 4,096 · Shed Healthy: ${STATE.shedCount.toLocaleString()} · Retained Anomalies: ${STATE.keptAnomalyCount.toLocaleString()}`;
+        if (tickCount % 16 === 0) {
+          S.ringCount = S.outage ? Math.min(4096, S.ringCount + 92) : Math.max(12, S.ringCount - 110);
+          const barW = Math.max(14, Math.round((S.ringCount / 4096) * 136));
+          document.getElementById('svgRingBar').setAttribute('width', String(barW));
+          document.getElementById('svgRingBar').setAttribute('fill', S.outage ? '#ef4444' : 'var(--indigo)');
+          document.getElementById('livePipeStats').textContent =
+            `Ring: ${S.ringCount.toLocaleString()} / 4,096 · Shed Healthy: ${S.shedTotal.toLocaleString()} · Retained: ${S.keptTotal.toLocaleString()}`;
         }
-
-        ctx.restore();
-        requestAnimationFrame(tick);
+        requestAnimationFrame(step);
       }
-      requestAnimationFrame(tick);
+      requestAnimationFrame(step);
     }
 
-    function toggleCollectorOutage() {
-      STATE.collectorOutage = !STATE.collectorOutage;
-      const btn = document.getElementById('outageToggleBtn');
-      const lbl = document.getElementById('outageBtnLabel');
-      const badge = document.getElementById('circuitStateBadge');
-      btn.classList.toggle('active', STATE.collectorOutage);
-      lbl.textContent = STATE.collectorOutage ? 'Restore Collector (Close Breaker)' : 'Simulate Collector 503 Outage';
-      badge.className = STATE.collectorOutage ? 'badge badge-err' : 'badge badge-ok';
-      badge.textContent = STATE.collectorOutage ? 'CIRCUIT OPEN · PRIORITY RING BUFFERING' : 'CIRCUIT CLOSED · STREAMING';
+    function toggleOutage() {
+      S.outage = !S.outage;
+      const btn = document.getElementById('btnOutage');
+      const lbl = document.getElementById('outageLabel');
+      const tag = document.getElementById('breakerTag');
+      const rect = document.getElementById('nodeRingRect');
+      btn.classList.toggle('danger-active', S.outage);
+      lbl.textContent = S.outage ? 'Restore Collector' : 'Simulate 503 Outage';
+      tag.className = S.outage ? 'tag tag-err' : 'tag tag-ok';
+      tag.textContent = S.outage ? 'Circuit Open · Priority Buffering' : 'Circuit Closed';
+      rect.setAttribute('stroke', S.outage ? '#ef4444' : 'var(--border-strong)');
+      document.getElementById('pathStage1').setAttribute('stroke-dasharray', S.outage ? '4 4' : '');
     }
 
-    function triggerLiveSpanBurst() {
-      for (let i = 0; i < 16; i++) setTimeout(() => spawnParticle(true), i * 35);
-      runLiveIngestSandbox();
+    function sendBurst() {
+      for (let i = 0; i < 14; i++) setTimeout(() => spawnComet(true), i * 40);
+      runIngestTest();
     }
 
-    async function runLiveIngestSandbox() {
-      const mode = document.getElementById('ingestModeSelect').value;
-      const prompt = document.getElementById('ingestPromptInput').value;
+    function setScrubPreset(kind, btn) {
+      document.querySelectorAll('#view-pipeline .seg-bar .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const box = document.getElementById('scrubInput');
+      if (kind === 'pii') {
+        S.scrubMode = 'pii_and_anomaly';
+        box.value = 'Customer rahul.verma@netflix-corp.io (SSN 412-88-9012, +1-415-992-0192) passed key sk-ProdSecretKey9988776655AaBbCcDdEe to refund_order.';
+      } else if (kind === 'loop') {
+        S.scrubMode = 'infinite_loop';
+        box.value = 'Execute query_subscription_ledger(account_id="acct_9921") repeated 4 consecutive turns without cursor change.';
+      } else {
+        S.scrubMode = 'tool_error';
+        box.value = 'Upstream gRPC deadline exceeded on payment_ledger_lookup for member.ops@netflix-corp.io.';
+      }
+    }
+
+    async function runIngestTest() {
+      const prompt = document.getElementById('scrubInput').value;
       const res = await fetch('/api/ingest', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mode, prompt, collector_down: STATE.collectorOutage })
+        body: JSON.stringify({ mode: S.scrubMode, prompt, collector_down: S.outage })
       }).then(r => r.json());
 
-      for (let i = 0; i < 6; i++) spawnParticle(true);
+      for (let i = 0; i < 5; i++) spawnComet(true);
       const dec = res.decision || {};
-      document.getElementById('ingestSandboxOutput').innerHTML = `
-        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-          <span class="badge ${dec.loop_detected ? 'badge-warn' : 'badge-ok'}">${escHtml(dec.reason || 'RETAINED')}</span>
-          <span class="mono" style="color:var(--accent-cyan)">Hot-Path Enqueue: ${escHtml(res.hot_path_enqueue_ms)} ms</span>
+      document.getElementById('scrubResultBox').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span class="tag ${dec.loop_detected ? 'tag-warn' : 'tag-ok'}">${esc(dec.reason || 'RETAINED')}</span>
+          <span class="mono" style="font-size:11px; color:var(--ink-2);">Enqueue: ${esc(res.hot_path_enqueue_ms)} ms</span>
         </div>
-        <div class="mono" style="font-size:11.5px; line-height:1.6; margin-bottom:6px;">${highlightRedactions(res.scrubbed_preview)}</div>
-        <div class="mono" style="font-size:11px; color:var(--text-muted);">
-          Trace ID: ${escHtml(res.trace_id)} · Redactions: ${escHtml(JSON.stringify(res.redactions))}
-        </div>
+        <div class="mono" style="font-size:11.5px; line-height:1.6; color:var(--ink-1); margin-bottom:6px;">${fmtRedacted(res.scrubbed_preview)}</div>
+        <div class="mono" style="font-size:10.5px; color:var(--ink-3);">Trace ${esc(res.trace_id.slice(0, 16))}…</div>
       `;
-      if (!res.collector_down && res.waterfall && res.waterfall.spans && res.waterfall.spans.length) {
-        const overview = await fetch('/api/overview').then(r => r.json());
-        STATE.overview = overview;
-        STATE.allTraces = overview.traces || [];
-        renderTraceList('all');
-      }
     }
 
-    /* Trace Waterfall Rendering */
-    function filterTraces(kind, chipEl) {
-      document.querySelectorAll('#traceFilterBar .chip').forEach(c => c.classList.remove('active'));
-      if (chipEl) chipEl.classList.add('active');
-      renderTraceList(kind);
+    /* View 2: Waterfall */
+    function filterTraces(kind, btn) {
+      document.querySelectorAll('#wfFilterBar .seg-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderTraceItems(kind);
     }
 
-    function renderTraceList(filterKind) {
-      const box = document.getElementById('traceListContainer');
-      const filtered = STATE.allTraces.filter(t => {
-        if (filterKind === 'error') return t.error_spans > 0;
-        if (filterKind === 'loop') return t.loop_abort > 0;
-        if (filterKind === 'swebench') return String(t.service_name).includes('swebench');
-        if (filterKind === 'tau2') return String(t.service_name).includes('tau2');
+    function renderTraceItems(kind) {
+      const list = S.traces.filter(t => {
+        if (kind === 'error') return t.error_spans > 0;
+        if (kind === 'loop') return t.loop_abort > 0;
+        if (kind === 'swebench') return String(t.service_name).includes('swebench');
+        if (kind === 'tau2') return String(t.service_name).includes('tau2');
         return true;
       });
-
-      box.innerHTML = filtered.map(t => {
-        const isLoop = t.loop_abort > 0;
-        const isErr = t.error_spans > 0;
-        const bClass = isLoop ? 'badge-warn' : (isErr ? 'badge-err' : 'badge-ok');
-        const bText = isLoop ? 'LOOP_ABORT' : (isErr ? 'ERROR' : '5%_BASE');
-        const activeCls = t.trace_id === STATE.traceId ? 'active' : '';
+      document.getElementById('wfTraceList').innerHTML = list.map(t => {
+        const dotCol = t.loop_abort > 0 ? 'var(--amber)' : (t.error_spans > 0 ? 'var(--rose)' : 'var(--emerald)');
+        const cls = t.trace_id === S.traceId ? 'active' : '';
         return `
-          <button type="button" class="trace-row-btn ${activeCls}" onclick="loadWaterfall('${escHtml(t.trace_id)}')">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <span style="font-weight:600; font-size:12.5px;">${escHtml(t.service_name)}</span>
-              <span class="badge ${bClass}">${bText}</span>
+          <button type="button" class="trace-item-btn ${cls}" onclick="openTrace('${esc(t.trace_id)}')">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+              <span style="display:flex; align-items:center; gap:7px; font-weight:500; font-size:12.5px; color:var(--ink-1);">
+                <span class="dot-sm" style="background:${dotCol}"></span>
+                ${esc(t.service_name)}
+              </span>
+              <span class="mono" style="font-size:11px; color:var(--ink-3);">${Number(t.wall_ms).toLocaleString()} ms</span>
             </div>
-            <div class="mono" style="font-size:11px; color:var(--text-muted); display:flex; justify-content:space-between;">
-              <span>${escHtml(t.trace_id.slice(0, 14))}…</span>
-              <span>${t.span_count} spans · ${Number(t.wall_ms).toLocaleString()} ms</span>
+            <div class="mono" style="font-size:11px; color:var(--ink-3); display:flex; justify-content:space-between; padding-left:13px;">
+              <span>${esc(t.trace_id.slice(0, 14))}…</span>
+              <span>${t.span_count} spans · $${Number(t.total_cost_usd).toFixed(4)}</span>
             </div>
           </button>
         `;
       }).join('');
     }
 
-    async function loadWaterfall(traceId) {
-      STATE.traceId = traceId;
-      writeHashState();
-      renderTraceList('all');
-      const wf = await fetch('/api/traces/' + encodeURIComponent(traceId)).then(r => r.json());
+    async function openTrace(tid) {
+      S.traceId = tid;
+      syncHash();
+      renderTraceItems('all');
+      const wf = await fetch('/api/traces/' + encodeURIComponent(tid)).then(r => r.json());
       const spans = wf.spans || [];
-      const totalMs = Math.max(1, wf.total_duration_ms || 1);
-
-      document.getElementById('selectedTraceMeta').textContent =
-        `Trace ${traceId.slice(0, 18)} · ${spans.length} Spans · ${totalMs.toLocaleString()} ms · $${Number(wf.total_cost_usd || 0).toFixed(5)}`;
-
-      document.getElementById('ganttRulerTicks').innerHTML = [0, 0.25, 0.5, 0.75, 1].map(q =>
-        `<span>${Math.round(totalMs * q).toLocaleString()} ms</span>`
+      const total = Math.max(1, wf.total_duration_ms || 1);
+      document.getElementById('wfHeaderMeta').textContent =
+        `${tid.slice(0, 16)}… · ${spans.length} spans · ${total.toLocaleString()} ms · $${Number(wf.total_cost_usd || 0).toFixed(5)}`;
+      document.getElementById('wfTicks').innerHTML = [0, 0.25, 0.5, 0.75, 1].map(q =>
+        `<span>${Math.round(total * q).toLocaleString()} ms</span>`
       ).join('');
 
-      // Compute depth by parent_span_id
       const byId = new Map(spans.map(s => [s.span_id, s]));
-      function depthOf(sp) {
-        let d = 0, cur = sp, guard = 0;
-        while (cur && cur.parent_span_id && byId.has(cur.parent_span_id) && guard++ < 8) {
-          d++;
-          cur = byId.get(cur.parent_span_id);
-        }
+      const depthOf = (sp) => {
+        let d = 0, c = sp, g = 0;
+        while (c && c.parent_span_id && byId.has(c.parent_span_id) && g++ < 8) { d++; c = byId.get(c.parent_span_id); }
         return d;
-      }
+      };
 
-      const rowsHtml = spans.map((s, idx) => {
-        const depth = depthOf(s);
-        const bg = s.status_code === 'ERROR'
-          ? 'linear-gradient(90deg,#e11d48,#f43f5e)'
-          : (s.status_code === 'LOOP_ABORT'
-            ? 'linear-gradient(90deg,#d97706,#f59e0b)'
-            : (s.operation_name === 'execute_tool'
-              ? 'linear-gradient(90deg,#059669,#10b981)'
-              : 'linear-gradient(90deg,#0284c7,#38bdf8)'));
-        const left = Math.min(96, Math.max(0, s.offset_pct || 0));
-        const width = Math.min(100 - left, Math.max(3.5, s.width_pct || 5));
-        const ttftPct = s.duration_ms > 0 ? Math.min(92, Math.round((s.ttft_ms / s.duration_ms) * 100)) : 20;
+      document.getElementById('wfRowsBox').innerHTML = spans.map((s, idx) => {
+        const d = depthOf(s);
+        const isErr = s.status_code === 'ERROR';
+        const isLoop = s.status_code === 'LOOP_ABORT';
+        const stroke = isErr ? '#ef4444' : (isLoop ? '#f59e0b' : (s.operation_name === 'execute_tool' ? '#10b981' : '#6366f1'));
+        const bg = isErr ? 'rgba(239,68,68,0.22)' : (isLoop ? 'rgba(245,158,11,0.22)' : (s.operation_name === 'execute_tool' ? 'rgba(16,185,129,0.2)' : 'rgba(99,102,241,0.22)'));
+        const left = Math.min(94, Math.max(0, s.offset_pct || 0));
+        const width = Math.min(100 - left, Math.max(2.2, s.width_pct || 4));
+        const insideLabel = width >= 12;
+        const outLeft = Math.min(89, left + width + 0.8);
         return `
-          <div class="gantt-row" onclick="inspectSpan(${idx})" id="ganttRow_${idx}">
-            <div class="gantt-label" style="padding-left:${6 + depth * 14}px">
-              <span class="mono" style="color:var(--text-muted); font-size:10.5px;">${depth > 0 ? '└ ' : ''}</span>
-              <span style="font-weight:500;">${escHtml(s.tool_name || s.span_name || s.operation_name)}</span>
+          <div class="wf-row" onclick="selectSpan(${idx})" id="wfRow_${idx}">
+            <div class="wf-name" style="padding-left:${d * 14}px">
+              <span class="mono" style="color:var(--ink-3); font-size:11px;">${d > 0 ? '├─ ' : ''}</span>
+              <span style="color:var(--ink-1); font-weight:500;">${esc(s.tool_name || s.span_name || s.operation_name)}</span>
             </div>
-            <div class="gantt-track">
-              <div class="gantt-bar mono" style="left:${left}%; width:${width}%; background:${bg}; animation-delay:${idx * 28}ms;">
-                ${s.operation_name === 'chat' ? `<span class="ttft-pin" style="left:${ttftPct}%" title="TTFT ${s.ttft_ms}ms"></span>` : ''}
-                <span>${s.duration_ms}ms</span>
+            <div class="wf-lane">
+              <div class="wf-bar mono" style="left:${left}%; width:${width}%; background:${bg}; border:1px solid ${stroke}; color:var(--ink-1); animation-delay:${idx * 22}ms;">
+                ${insideLabel ? `${s.duration_ms} ms` : ''}
               </div>
+              ${!insideLabel ? `<span class="mono" style="position:absolute; top:2px; left:${outLeft}%; font-size:10.5px; color:var(--ink-2); white-space:nowrap;">${s.duration_ms} ms</span>` : ''}
             </div>
           </div>
         `;
       }).join('');
-
-      const container = document.getElementById('ganttRowsContainer');
-      container.innerHTML = rowsHtml;
-      window._currentWaterfallSpans = spans;
-      window._currentWaterfallTotalMs = totalMs;
-      if (spans.length) inspectSpan(0);
+      window._wfSpans = spans;
+      window._wfTotal = total;
+      if (spans.length) selectSpan(0);
     }
 
-    function inspectSpan(idx) {
-      const spans = window._currentWaterfallSpans || [];
-      const s = spans[idx];
+    function selectSpan(idx) {
+      const s = (window._wfSpans || [])[idx];
       if (!s) return;
-      document.querySelectorAll('.gantt-row').forEach((r, i) => r.classList.toggle('selected', i === idx));
-      const blobJson = s.cold_blob && Object.keys(s.cold_blob).length
-        ? JSON.stringify(s.cold_blob, null, 2)
-        : JSON.stringify(s.attributes || {}, null, 2);
-
-      document.getElementById('spanDetailDrawer').innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <div>
-            <span class="badge ${s.status_code === 'OK' ? 'badge-ok' : 'badge-err'}">${escHtml(s.status_code)}</span>
-            <strong style="margin-left:6px;">${escHtml(s.span_name)}</strong>
-            <span class="mono" style="color:var(--text-muted); font-size:11.5px; margin-left:8px;">model=${escHtml(s.model_name)} · prompt_hash=${escHtml(s.prompt_version)}</span>
+      document.querySelectorAll('.wf-row').forEach((r, i) => r.classList.toggle('selected', i === idx));
+      const payload = s.cold_blob && Object.keys(s.cold_blob).length ? s.cold_blob : (s.attributes || {});
+      const rawUri = s.payload_uri || 'hot-metadata-only';
+      const shortUri = rawUri.length > 34 ? (rawUri.slice(0, 26) + '…json.gz') : rawUri;
+      document.getElementById('wfSpanInspector').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+            <span class="tag ${s.status_code === 'OK' ? 'tag-ok' : 'tag-err'}">${esc(s.status_code)}</span>
+            <strong style="font-size:12.5px; white-space:nowrap;">${esc(s.tool_name || s.operation_name)}</strong>
+            <span class="mono" style="font-size:11px; color:var(--ink-3);">model=${esc(s.model_name)} · TTFT=${s.ttft_ms}ms · tokens=${s.input_tokens}/${s.output_tokens}</span>
           </div>
-          <span class="mono" style="font-size:11px; color:var(--accent-cyan);">${escHtml(s.payload_uri || 'hot-row-only')}</span>
+          <span class="mono" style="font-size:11px; color:var(--ink-3); white-space:nowrap;" title="${esc(rawUri)}">${esc(shortUri)}</span>
         </div>
-        <div class="mono" style="font-size:11.5px; color:var(--text-secondary); margin-bottom:8px;">
-          TTFT: ${s.ttft_ms} ms · Duration: ${s.duration_ms} ms · Tokens: ${s.input_tokens} in / ${s.output_tokens} out · Cost: $${Number(s.cost_usd).toFixed(6)} · Sample Reason: ${escHtml(s.sample_reason)}
-        </div>
-        <pre class="code-block" style="max-height:175px;">${highlightRedactions(blobJson)}</pre>
+        <pre class="code-pane" style="max-height:165px;">${fmtRedacted(JSON.stringify(payload, null, 2))}</pre>
       `;
     }
 
-    function setupGanttCrosshair() {
-      const wrap = document.getElementById('ganttRowsWrap');
-      const hair = document.getElementById('ganttCrosshair');
-      const tag = document.getElementById('ganttCrosshairTag');
-      wrap.addEventListener('mousemove', (e) => {
-        const rect = wrap.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        if (x < 230) {
-          hair.style.opacity = '0';
-          return;
-        }
-        const pct = Math.min(1, Math.max(0, (x - 230) / Math.max(1, rect.width - 230)));
-        hair.style.left = x + 'px';
-        hair.style.opacity = '0.75';
-        const ms = Math.round((window._currentWaterfallTotalMs || 1000) * pct);
-        tag.textContent = ms.toLocaleString() + ' ms';
+    function initWfCursor() {
+      const area = document.getElementById('wfRowsArea');
+      const cur = document.getElementById('wfCursor');
+      const badge = document.getElementById('wfCursorBadge');
+      area.addEventListener('mousemove', (e) => {
+        const r = area.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        if (x < 234) { cur.style.opacity = '0'; return; }
+        const pct = Math.min(1, Math.max(0, (x - 234) / Math.max(1, r.width - 248)));
+        cur.style.left = x + 'px';
+        cur.style.opacity = '0.7';
+        badge.textContent = Math.round((window._wfTotal || 1000) * pct).toLocaleString() + ' ms';
       });
-      wrap.addEventListener('mouseleave', () => { hair.style.opacity = '0'; });
+      area.addEventListener('mouseleave', () => { cur.style.opacity = '0'; });
     }
 
-    /* Replay & Failure Clusters */
-    function renderReplayDiffView(diff) {
-      const passed = diff.passed_structural_gate;
-      const badge = document.getElementById('replayGateBadge');
-      badge.className = passed ? 'badge badge-ok' : 'badge badge-err';
-      badge.textContent = passed ? 'PASSED $0 STRUCTURAL GATE' : ('REGRESSION: ' + (diff.regression_flags || []).join(', '));
-      document.getElementById('replayMetricsSummary').textContent =
-        `Baseline Steps: ${diff.baseline_steps} · Candidate Steps: ${diff.candidate_steps} · Levenshtein Dist: ${diff.edit_distance} · Alignment: ${(diff.normalized_alignment * 100).toFixed(1)}%`;
-
-      const rows = (diff.step_comparison || []).map(st => {
-        const cls = st.status === 'MATCH' ? 'badge-ok' : (st.status === 'SCHEMA_VIOLATION' || st.status === 'LOOP_REPEAT' ? 'badge-err' : 'badge-warn');
-        return `
-          <div style="display:grid; grid-template-columns: 56px 1fr 1fr 165px; gap:10px; align-items:center; padding:8px 11px; border-radius:7px; background:var(--bg-canvas); border:1px solid var(--border-subtle);">
-            <span class="mono" style="color:var(--text-muted); font-size:11.5px;">#${st.step + 1}</span>
-            <div class="mono" style="font-size:12px;">Baseline: <strong>${escHtml(st.baseline_tool || '—')}</strong></div>
-            <div class="mono" style="font-size:12px;">Candidate: <strong>${escHtml(st.candidate_tool || '—')}</strong></div>
-            <span class="badge ${cls}" style="justify-content:center;">${escHtml(st.status)}</span>
-          </div>
-        `;
-      }).join('');
-      document.getElementById('replayDiffStepsGrid').innerHTML = rows;
-    }
-
-    async function executeReplayDiff() {
-      const fixture_id = document.getElementById('replayFixtureSelect').value;
-      const mutation = document.getElementById('replayMutationSelect').value;
+    /* View 3: Replay & Clusters */
+    async function runMutation(mutation, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const fixture_id = document.getElementById('replayFixtureSel').value;
       const diff = await fetch('/api/replay/diff', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ fixture_id, mutation })
       }).then(r => r.json());
-      renderReplayDiffView(diff);
+      renderDiff(diff);
     }
 
-    function renderClusterScatter(clusterData) {
-      const svg = document.getElementById('clusterScatterSvg');
-      const pts = clusterData.points || [];
+    function renderDiff(d) {
+      const ok = d.passed_structural_gate;
+      const tag = document.getElementById('replayStatusTag');
+      tag.className = ok ? 'tag tag-ok' : 'tag tag-err';
+      tag.textContent = ok ? 'Gate Passed ($0)' : ('Blocked: ' + (d.regression_flags || []).join(', '));
+      document.getElementById('replaySummaryLine').textContent =
+        `Baseline: ${d.baseline_steps} steps · Candidate: ${d.candidate_steps} steps · Levenshtein Edit Distance: ${d.edit_distance} · Structural Alignment: ${(d.normalized_alignment * 100).toFixed(1)}%`;
+
+      document.getElementById('replayStepsList').innerHTML = (d.step_comparison || []).map(st => {
+        const cls = st.status === 'MATCH' ? 'tag-ok' : (st.status === 'SCHEMA_VIOLATION' || st.status === 'LOOP_REPEAT' ? 'tag-err' : 'tag-warn');
+        return `
+          <div style="display:grid; grid-template-columns:48px 1fr 1fr 150px; align-items:center; gap:12px; padding:8px 12px; border-radius:6px; background:var(--bg-1); border:1px solid var(--border);">
+            <span class="mono" style="color:var(--ink-3); font-size:11px;">#${st.step + 1}</span>
+            <div class="mono" style="font-size:12px; color:var(--ink-2);">Baseline: <strong style="color:var(--ink-1)">${esc(st.baseline_tool || '—')}</strong></div>
+            <div class="mono" style="font-size:12px; color:var(--ink-2);">Candidate: <strong style="color:var(--ink-1)">${esc(st.candidate_tool || '—')}</strong></div>
+            <span class="tag ${cls}" style="justify-content:center;">${esc(st.status)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function drawClusters(cData) {
+      const pts = cData.points || [];
       if (!pts.length) return;
-      const colors = ['#f43f5e', '#f59e0b', '#38bdf8', '#10b981', '#a78bfa'];
+      const palette = ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#38bdf8'];
       const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
       const minX = Math.min(...xs), maxX = Math.max(...xs);
       const minY = Math.min(...ys), maxY = Math.max(...ys);
-      const sx = x => 44 + ((x - minX) / Math.max(0.001, maxX - minX)) * 450;
-      const sy = y => 256 - ((y - minY) / Math.max(0.001, maxY - minY)) * 214;
+      const sx = v => 46 + ((v - minX) / Math.max(0.001, maxX - minX)) * 456;
+      const sy = v => 226 - ((v - minY) / Math.max(0.001, maxY - minY)) * 190;
 
-      let html = `
-        <line x1="36" y1="264" x2="512" y2="264" stroke="var(--border-strong)" stroke-width="1"/>
-        <line x1="36" y1="26" x2="36" y2="264" stroke="var(--border-strong)" stroke-width="1"/>
-      `;
-      pts.forEach((p, idx) => {
-        const cx = sx(p.x) + Math.sin(idx * 2.1) * 9;
-        const cy = sy(p.y) + Math.cos(idx * 1.7) * 9;
-        const col = colors[p.cluster_id % colors.length];
-        html += `
-          <g style="cursor:pointer" onmouseenter="showClusterPoint(${idx})">
-            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="11" fill="${col}" fill-opacity="0.16"/>
-            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.2" fill="${col}" stroke="#ffffff" stroke-width="1"/>
+      let g = '';
+      for (let r = 0; r < 4; r++) {
+        const y = 36 + r * 63;
+        g += `<line x1="36" y1="${y}" x2="516" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3"/>`;
+      }
+      pts.forEach((p, i) => {
+        const x = sx(p.x) + Math.sin(i * 1.9) * 8;
+        const y = sy(p.y) + Math.cos(i * 1.5) * 8;
+        const col = palette[p.cluster_id % palette.length];
+        g += `
+          <g style="cursor:pointer" onmouseenter="hoverCluster(${i})">
+            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="${col}" opacity="0.14"/>
+            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${col}"/>
           </g>
         `;
       });
-      svg.innerHTML = html;
-      window._clusterPts = pts;
-      document.getElementById('prMarkdownPreview').textContent = clusterData.pr_markdown || '';
+      document.getElementById('clusterSvg').innerHTML = g;
+      window._cPts = pts;
+      document.getElementById('prReportBox').textContent = cData.pr_markdown || '';
     }
 
-    function showClusterPoint(idx) {
-      const p = (window._clusterPts || [])[idx];
-      if (!p) return;
-      document.getElementById('clusterHoverCaption').textContent =
-        `[${p.cluster_label}] ${p.fixture_id} — ${p.rationale}`;
+    function hoverCluster(i) {
+      const p = (window._cPts || [])[i];
+      if (p) document.getElementById('clusterCaption').textContent = `${p.cluster_label} (${p.fixture_id}) — ${p.rationale}`;
     }
 
-    function copyPrMarkdown() {
-      const txt = document.getElementById('prMarkdownPreview').textContent;
-      navigator.clipboard.writeText(txt);
-      const btn = document.getElementById('copyPrBtn');
-      btn.textContent = 'Copied to Clipboard';
-      setTimeout(() => { btn.textContent = 'Copy PR Markdown'; }, 1500);
+    function copyPrReport() {
+      navigator.clipboard.writeText(document.getElementById('prReportBox').textContent);
+      const b = document.getElementById('btnCopyPr');
+      b.textContent = 'Copied';
+      setTimeout(() => { b.textContent = 'Copy Markdown'; }, 1400);
     }
 
-    /* Judge & Reflector Studio */
-    function renderJudgeStudio(judgeData) {
-      const abl = judgeData.ablation;
-      const arms = [
-        abl.arms.likert_1_5,
-        abl.arms.v1_baseline,
-        abl.arms.binary_only,
-        abl.arms.reflector_v2,
-        abl.arms.reflector_v3
-      ];
-      const colors = ['#f43f5e', '#f59e0b', '#38bdf8', '#a78bfa', '#10b981'];
-      document.getElementById('ablationBarsContainer').innerHTML = arms.map((a, i) => `
-        <div class="ablation-row">
-          <div class="ablation-meta">
-            <span style="font-weight:${i === 4 ? '700' : '500'}">${escHtml(a.label)}</span>
-            <span class="mono">kappa = <strong>${a.kappa.toFixed(3)}</strong> · FPR ${(a.fpr * 100).toFixed(1)}% · F1 ${(a.f1 * 100).toFixed(1)}%</span>
+    /* View 4: Judge & Reflector */
+    function renderJudge(j) {
+      const abl = j.ablation;
+      const arms = [abl.arms.likert_1_5, abl.arms.v1_baseline, abl.arms.binary_only, abl.arms.reflector_v2, abl.arms.reflector_v3];
+      document.getElementById('ablationList').innerHTML = arms.map((a, idx) => {
+        const isBest = idx === 4;
+        const barCol = isBest ? 'var(--emerald)' : (idx >= 3 ? 'var(--indigo)' : 'var(--ink-3)');
+        return `
+          <div class="prog-row">
+            <div class="prog-head">
+              <span style="color:${isBest ? 'var(--ink-1)' : 'var(--ink-2)'}; font-weight:${isBest ? '600' : '400'};">${esc(a.label)}</span>
+              <span class="mono" style="color:var(--ink-1);">κ = <strong>${a.kappa.toFixed(3)}</strong> <span style="color:var(--ink-3)">· FPR ${(a.fpr * 100).toFixed(1)}%</span></span>
+            </div>
+            <div class="prog-track">
+              <div class="prog-fill" style="width:${Math.max(6, a.kappa * 100).toFixed(1)}%; background:${barCol};"></div>
+            </div>
           </div>
-          <div class="ablation-track">
-            <div class="ablation-fill" style="width:${Math.max(8, a.kappa * 100).toFixed(1)}%; background:${colors[i]};"></div>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
-      const lineage = abl.rubric_lineage || [];
-      window._rubricLineage = lineage;
-      document.getElementById('rubricVersionBtns').innerHTML = lineage.map((r, i) =>
-        `<button class="chip ${i === STATE.selectedRubricIdx ? 'active' : ''}" onclick="selectRubric(${i})">${escHtml(r.version)}</button>`
+      window._rubrics = abl.rubric_lineage || [];
+      document.getElementById('rubricSegBar').innerHTML = window._rubrics.map((r, i) =>
+        `<button class="seg-btn ${i === S.rubricIdx ? 'active' : ''}" onclick="pickRubric(${i})">${esc(r.version.split('-')[0])}</button>`
       ).join('');
-      selectRubric(STATE.selectedRubricIdx);
-
-      renderHitlQueue(judgeData.hitl_drift);
+      pickRubric(S.rubricIdx);
+      renderHitl(j.hitl_drift);
     }
 
-    function selectRubric(idx) {
-      STATE.selectedRubricIdx = idx;
-      const lineage = window._rubricLineage || [];
-      const r = lineage[idx];
+    function pickRubric(i) {
+      S.rubricIdx = i;
+      const r = (window._rubrics || [])[i];
       if (!r) return;
-      document.querySelectorAll('#rubricVersionBtns .chip').forEach((b, i) => b.classList.toggle('active', i === idx));
-      document.getElementById('rubricClauseBox').innerHTML = `
-        <div style="font-weight:600; margin-bottom:4px;">${escHtml(r.title)}</div>
-        <div class="mono" style="font-size:11px; color:var(--accent-cyan); margin-bottom:8px;">${escHtml(r.diff_summary)}</div>
-        <ul style="padding-left:18px; color:var(--text-secondary); font-size:12px;">
-          ${(r.clauses || []).map(c => `<li style="margin-bottom:4px;">${escHtml(c)}</li>`).join('')}
+      document.querySelectorAll('#rubricSegBar .seg-btn').forEach((b, idx) => b.classList.toggle('active', idx === i));
+      document.getElementById('rubricDetailBox').innerHTML = `
+        <div style="font-weight:600; color:var(--ink-1); margin-bottom:4px;">${esc(r.title)}</div>
+        <div class="mono" style="font-size:11px; color:var(--indigo); margin-bottom:8px;">${esc(r.diff_summary)}</div>
+        <ul style="padding-left:16px; color:var(--ink-2); font-size:12px;">
+          ${(r.clauses || []).map(c => `<li style="margin-bottom:4px;">${esc(c)}</li>`).join('')}
         </ul>
       `;
     }
 
-    async function invokeLiveBedrockJudge() {
-      const btn = document.getElementById('runBedrockBtn');
-      btn.textContent = 'Invoking Nova Micro + Lite…';
-      const trace_summary = document.getElementById('bedrockTraceInput').value;
-      const human_rationale = document.getElementById('bedrockRationaleInput').value;
+    async function runBedrockLive() {
+      const btn = document.getElementById('btnLiveBedrock');
+      btn.textContent = 'Running Converse…';
       const res = await fetch('/api/judge/live', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ trace_summary, human_rationale })
+        body: JSON.stringify({
+          trace_summary: document.getElementById('judgeTraceTxt').value,
+          human_rationale: document.getElementById('judgeRationaleTxt').value
+        })
       }).then(r => r.json());
-      btn.textContent = 'Run Live Bedrock Eval';
+      btn.textContent = 'Evaluate on Bedrock';
 
-      document.getElementById('bedrockLiveResult').innerHTML = `
-        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-          <span class="badge ${res.live_bedrock ? 'badge-ok' : 'badge-info'}">${res.live_bedrock ? 'LIVE AMAZON BEDROCK CONVERSE' : 'DETERMINISTIC RUBRIC ENGINE'}</span>
-          <span class="mono" style="font-size:11.5px;">Judge: ${res.judge_latency_ms} ms · Reflector: ${res.reflector_latency_ms} ms</span>
+      document.getElementById('bedrockOutBox').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span class="tag ${res.live_bedrock ? 'tag-ok' : 'tag-neutral'}">${res.live_bedrock ? 'Bedrock Converse Live' : 'Deterministic Engine'}</span>
+          <span class="mono" style="font-size:11px; color:var(--ink-3);">Judge ${res.judge_latency_ms} ms · Reflector ${res.reflector_latency_ms} ms</span>
         </div>
-        <div style="font-size:11px; font-weight:600; color:var(--text-muted); margin-top:4px;">JUDGE OUTPUT (${escHtml(res.judge_model)}):</div>
-        <pre class="code-block" style="margin:4px 0 8px;">${escHtml(res.judge_raw_json)}</pre>
-        <div style="font-size:11px; font-weight:600; color:var(--text-muted);">REFLECTOR RUBRIC PATCH (${escHtml(res.reflector_model || 'nova-lite')}):</div>
-        <pre class="code-block" style="margin-top:4px;">${escHtml(res.reflector_patch_json || '')}</pre>
+        <pre class="code-pane" style="margin-bottom:8px;">${esc(res.judge_raw_json)}</pre>
+        <pre class="code-pane">${esc(res.reflector_patch_json || '')}</pre>
       `;
     }
 
-    function renderHitlQueue(hitl) {
-      const badge = document.getElementById('hitlAlertBadge');
-      badge.className = hitl.drift_alert ? 'badge badge-err' : 'badge badge-ok';
-      badge.textContent = hitl.status;
-      document.getElementById('hitlRollingStats').textContent =
-        `Rolling 7d kappa: ${hitl.rolling_kappa.toFixed(3)} · Agreement: ${hitl.agreement_pct}% (Alert < 0.800)`;
+    function renderHitl(h) {
+      const tag = document.getElementById('hitlTag');
+      tag.className = h.drift_alert ? 'tag tag-warn' : 'tag tag-ok';
+      tag.textContent = h.drift_alert ? 'Drift Alert (κ < 0.80)' : 'Calibrated (κ ≥ 0.80)';
+      document.getElementById('hitlKappaTxt').textContent = `Rolling κ: ${h.rolling_kappa.toFixed(3)} · Agreement: ${h.agreement_pct}%`;
 
-      document.getElementById('hitlQueueBody').innerHTML = (hitl.queue || []).slice(0, 8).map(it => `
+      document.getElementById('hitlBody').innerHTML = (h.queue || []).slice(0, 7).map(it => `
         <tr>
-          <td class="mono">${escHtml(it.item_id)}</td>
-          <td>${escHtml(it.benchmark)} · <span class="mono">${escHtml(it.model)}</span></td>
-          <td><span class="badge ${it.judge_verdict === 'PASS' ? 'badge-ok' : 'badge-err'}">${it.judge_verdict}</span></td>
-          <td><span class="badge ${it.agreed ? 'badge-info' : 'badge-warn'}">${it.human_verdict}${it.agreed ? '' : ' (MISMATCH)'}</span></td>
-          <td style="max-width:340px; font-size:12px;">${escHtml(it.human_rationale.slice(0, 115))}…</td>
+          <td class="mono" style="color:var(--ink-1)">${esc(it.item_id)}</td>
+          <td>${esc(it.benchmark)} · <span class="mono">${esc(it.model)}</span></td>
+          <td><span class="tag ${it.judge_verdict === 'PASS' ? 'tag-ok' : 'tag-err'}">${it.judge_verdict}</span></td>
+          <td><span class="tag ${it.agreed ? 'tag-neutral' : 'tag-warn'}">${it.human_verdict}${it.agreed ? '' : ' · Diff'}</span></td>
+          <td style="max-width:340px;">${esc(it.human_rationale.slice(0, 105))}…</td>
           <td>
-            <button class="chip" onclick="submitHitlOverride('${escHtml(it.item_id)}', ${it.human_verdict === 'PASS' ? 1 : 0})">
-              ${it.reviewed_in_session ? 'Calibrated' : 'Align &amp; Patch'}
+            <button type="button" class="ghost-btn" onclick="alignHitl('${esc(it.item_id)}', ${it.human_verdict === 'PASS' ? 1 : 0})">
+              ${it.reviewed_in_session ? 'Aligned' : 'Align Rubric'}
             </button>
           </td>
         </tr>
       `).join('');
     }
 
-    async function submitHitlOverride(item_id, human_verdict) {
-      const updated = await fetch('/api/judge/hitl', {
+    async function alignHitl(item_id, human_verdict) {
+      const h = await fetch('/api/judge/hitl', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ item_id, human_verdict })
       }).then(r => r.json());
-      renderHitlQueue(updated);
+      renderHitl(h);
     }
 
-    /* Statistical Drift Charts & Shadow Gateway */
-    function renderDriftCharts(drift) {
-      // 1. PSI Dual Bar Chart
+    /* View 5: Drift Charts & Gateway */
+    function drawDriftCharts(drift) {
       const psi = drift.feature_psi_context_tokens || { psi: 0, bins: [] };
-      document.getElementById('psiBadge').textContent = `PSI = ${psi.psi}`;
+      document.getElementById('psiTag').textContent = `PSI ${Number(psi.psi).toFixed(2)}`;
       const bins = psi.bins || [];
-      const maxPct = Math.max(25, ...bins.map(b => Math.max(b.expected_pct, b.actual_pct)));
-      document.getElementById('psiChartSvg').innerHTML = bins.map((b, i) => {
-        const x = 22 + i * 32;
-        const hE = (b.expected_pct / maxPct) * 140;
-        const hA = (b.actual_pct / maxPct) * 140;
-        return `
-          <rect x="${x}" y="${162 - hE}" width="11" height="${hE}" rx="2" fill="#38bdf8" opacity="0.85"/>
-          <rect x="${x + 12}" y="${162 - hA}" width="11" height="${hA}" rx="2" fill="#f43f5e" opacity="0.85"/>
-          <text x="${x + 11}" y="178" text-anchor="middle" fill="var(--text-muted)" font-size="9" font-family="JetBrains Mono">B${i}</text>
-        `;
-      }).join('') + `<line x1="16" y1="162" x2="348" y2="162" stroke="var(--border-strong)"/>`;
-
-      // 2. KS CDF Curves
-      const ks = drift.prediction_ks_execution_latency || { d_stat: 0.35, p_value: 0.0001 };
-      document.getElementById('ksBadge').textContent = `D = ${ks.d_stat} (p=${ks.p_value})`;
-      let pBase = 'M 24 162', pShift = 'M 24 162';
-      for (let i = 1; i <= 12; i++) {
-        const x = 24 + i * 26;
-        const cdf1 = 1 / (1 + Math.exp(-(i - 4.2) * 0.95));
-        const cdf2 = 1 / (1 + Math.exp(-(i - 7.4) * 0.85));
-        pBase += ` L ${x} ${(162 - cdf1 * 136).toFixed(1)}`;
-        pShift += ` L ${x} ${(162 - cdf2 * 136).toFixed(1)}`;
+      const maxP = Math.max(25, ...bins.map(b => Math.max(b.expected_pct, b.actual_pct)));
+      let psiHtml = '';
+      for (let g = 0; g < 4; g++) {
+        const y = 20 + g * 42;
+        psiHtml += `<line x1="20" y1="${y}" x2="326" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3"/>`;
       }
-      document.getElementById('ksChartSvg').innerHTML = `
-        <line x1="24" y1="162" x2="340" y2="162" stroke="var(--border-strong)"/>
-        <path d="${pBase}" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
-        <path d="${pShift}" fill="none" stroke="#f59e0b" stroke-width="2.4"/>
-        <line x1="180" y1="54" x2="180" y2="122" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="4 3"/>
-        <text x="188" y="92" fill="#f43f5e" font-size="10.5" font-family="JetBrains Mono">max |F1-F2|</text>
+      psiHtml += bins.map((b, i) => {
+        const x = 24 + i * 30;
+        const h1 = (b.expected_pct / maxP) * 126;
+        const h2 = (b.actual_pct / maxP) * 126;
+        return `
+          <rect x="${x}" y="${148 - h1}" width="10" height="${h1}" rx="2" fill="var(--ink-3)" opacity="0.55"/>
+          <rect x="${x + 11}" y="${148 - h2}" width="10" height="${h2}" rx="2" fill="var(--indigo)"/>
+          <text x="${x + 10}" y="165" text-anchor="middle" fill="var(--ink-3)" font-size="9" font-family="JetBrains Mono">${i + 1}</text>
+        `;
+      }).join('');
+      document.getElementById('svgPsi').innerHTML = psiHtml;
+
+      const ks = drift.prediction_ks_execution_latency || { d_stat: 0.35 };
+      document.getElementById('ksTag').textContent = `D = ${Number(ks.d_stat).toFixed(3)}`;
+      let c1 = 'M 24 148', c2 = 'M 24 148';
+      for (let i = 1; i <= 12; i++) {
+        const x = 24 + i * 25;
+        const y1 = 148 - (1 / (1 + Math.exp(-(i - 4.2) * 0.95))) * 124;
+        const y2 = 148 - (1 / (1 + Math.exp(-(i - 7.5) * 0.85))) * 124;
+        c1 += ` L ${x} ${y1.toFixed(1)}`;
+        c2 += ` L ${x} ${y2.toFixed(1)}`;
+      }
+      document.getElementById('svgKs').innerHTML = `
+        <line x1="24" y1="24" x2="324" y2="24" stroke="var(--border)" stroke-dasharray="3 3"/>
+        <line x1="24" y1="86" x2="324" y2="86" stroke="var(--border)" stroke-dasharray="3 3"/>
+        <line x1="24" y1="148" x2="324" y2="148" stroke="var(--border-strong)"/>
+        <path d="${c1}" fill="none" stroke="var(--ink-3)" stroke-width="2"/>
+        <path d="${c2}" fill="none" stroke="var(--indigo)" stroke-width="2.2"/>
+        <line x1="174" y1="46" x2="174" y2="112" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <text x="182" y="83" fill="var(--amber)" font-size="10" font-family="JetBrains Mono">max gap D</text>
       `;
 
-      // 3. ECE Reliability Curve
       const ece = drift.delayed_label_ece_calibration || { ece: 0.05, reliability_bins: [] };
-      document.getElementById('eceBadge').textContent = `ECE = ${ece.ece}`;
+      document.getElementById('eceTag').textContent = `ECE ${Number(ece.ece).toFixed(3)}`;
       const rbins = (ece.reliability_bins || []).filter(b => b.count > 0);
-      const pts = rbins.map(b => `${28 + b.mean_conf * 300},${162 - b.empirical_acc * 136}`).join(' ');
-      document.getElementById('eceChartSvg').innerHTML = `
-        <line x1="28" y1="162" x2="328" y2="26" stroke="var(--border-strong)" stroke-dasharray="5 4"/>
-        <polyline points="${pts}" fill="none" stroke="#10b981" stroke-width="2.4"/>
-        ${rbins.map(b => `<circle cx="${28 + b.mean_conf * 300}" cy="${162 - b.empirical_acc * 136}" r="4" fill="#10b981"/>`).join('')}
+      const poly = rbins.map(b => `${24 + b.mean_conf * 290},${148 - b.empirical_acc * 124}`).join(' ');
+      document.getElementById('svgEce').innerHTML = `
+        <line x1="24" y1="148" x2="314" y2="24" stroke="var(--border-strong)" stroke-dasharray="4 4"/>
+        <polyline points="${poly}" fill="none" stroke="var(--emerald)" stroke-width="2.2"/>
+        ${rbins.map(b => `<circle cx="${24 + b.mean_conf * 290}" cy="${148 - b.empirical_acc * 124}" r="3.5" fill="var(--emerald)"/>`).join('')}
       `;
     }
 
-    function renderGatewaySummary(gw) {
-      const badge = document.getElementById('gatewayRolloutBadge');
-      badge.className = gw.rollout_gate === 'PROMOTE_READY' ? 'badge badge-ok' : 'badge badge-warn';
-      badge.textContent = `${gw.rollout_gate} (${gw.candidate_parity_pct}% Parity)`;
+    function renderGateway(gw) {
+      const tag = document.getElementById('gwGateTag');
+      tag.className = gw.rollout_gate === 'PROMOTE_READY' ? 'tag tag-ok' : 'tag tag-warn';
+      tag.textContent = `${gw.candidate_parity_pct}% Parity`;
 
-      document.getElementById('shadowEvalBody').innerHTML = (gw.recent_shadow_comparisons || []).slice(0, 6).map(s => `
+      document.getElementById('gwShadowBody').innerHTML = (gw.recent_shadow_comparisons || []).slice(0, 6).map(s => `
         <tr>
-          <td class="mono">${escHtml(s.request_id)}</td>
-          <td>${escHtml(s.team_id)}</td>
-          <td><span class="badge badge-ok">PASS</span></td>
-          <td><span class="badge ${s.candidate_judge_pass ? 'badge-ok' : 'badge-err'}">${s.candidate_judge_pass ? 'PASS' : 'REGRESSED'}</span></td>
-          <td class="mono" style="color:var(--accent-emerald)">${s.latency_delta_ms} ms</td>
-          <td class="mono">${s.cost_savings_pct}%</td>
+          <td class="mono" style="color:var(--ink-1)">${esc(s.request_id)}</td>
+          <td>${esc(s.team_id)}</td>
+          <td><span class="tag tag-ok">Pass</span></td>
+          <td><span class="tag ${s.candidate_judge_pass ? 'tag-ok' : 'tag-err'}">${s.candidate_judge_pass ? 'Pass' : 'Regressed'}</span></td>
+          <td class="mono">${s.latency_delta_ms} ms</td>
+          <td class="mono" style="color:var(--emerald)">${s.cost_savings_pct}%</td>
         </tr>
       `).join('');
 
-      document.getElementById('gwBudgetsList').innerHTML = (gw.teams || []).map(t => `
-        <div style="margin-bottom:7px;">
-          <div style="display:flex; justify-content:space-between; font-size:11.5px; margin-bottom:2px;">
-            <span class="mono">${escHtml(t.team_id)}</span>
-            <span class="mono">$${t.spent_usd.toFixed(2)} / $${t.daily_budget_usd.toFixed(2)} (${t.utilization_pct}%)</span>
+      document.getElementById('gwTeamBars').innerHTML = (gw.teams || []).map(t => `
+        <div style="margin-bottom:9px;">
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; margin-bottom:3px;">
+            <span class="mono" style="color:var(--ink-2)">${esc(t.team_id)}</span>
+            <span class="mono" style="color:var(--ink-3)">$${t.spent_usd.toFixed(2)} / $${t.daily_budget_usd.toFixed(2)}</span>
           </div>
-          <div class="ablation-track" style="height:7px;">
-            <div class="ablation-fill" style="width:${Math.min(100, t.utilization_pct)}%; background:${t.utilization_pct > 90 ? '#f59e0b' : '#38bdf8'};"></div>
+          <div class="prog-track" style="height:5px;">
+            <div class="prog-fill" style="width:${Math.min(100, t.utilization_pct)}%; background:${t.utilization_pct > 90 ? 'var(--amber)' : 'var(--indigo)'};"></div>
           </div>
         </div>
       `).join('');
     }
 
-    async function routeGatewayRequest() {
-      const team_id = document.getElementById('gwTeamSelect').value;
-      const prompt = document.getElementById('gwPromptInput').value;
-      const simulate_primary_outage = document.getElementById('gwOutageCheck').checked;
+    async function sendGatewayReq() {
       const res = await fetch('/api/gateway/route', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ team_id, prompt, simulate_primary_outage, force_shadow: true })
+        body: JSON.stringify({
+          team_id: document.getElementById('gwTeamSel').value,
+          prompt: document.getElementById('gwPromptTxt').value,
+          simulate_primary_outage: document.getElementById('gwOutageChk').checked,
+          force_shadow: true
+        })
       }).then(r => r.json());
 
-      document.getElementById('gwRouteResult').innerHTML = `
-        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-          <span class="badge ${res.used_fallback ? 'badge-warn' : 'badge-ok'}">Served: ${escHtml(res.served_model)}</span>
-          <span class="mono">Shadow Sampled: ${res.shadow_sampled ? 'YES' : 'NO'}</span>
+      document.getElementById('gwOutBox').innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+          <span class="tag ${res.used_fallback ? 'tag-warn' : 'tag-ok'}">Model: ${esc(res.served_model)}</span>
+          <span class="mono" style="font-size:11px; color:var(--ink-3);">5% Shadow MirrorQueued</span>
         </div>
-        <div class="mono" style="font-size:11.5px;">VPC Scrubbed: ${highlightRedactions(res.scrubbed_prompt)}</div>
+        <div class="mono" style="font-size:11.5px; color:var(--ink-1);">${fmtRedacted(res.scrubbed_prompt)}</div>
       `;
-      if (res.gateway_summary) renderGatewaySummary(res.gateway_summary);
+      if (res.gateway_summary) renderGateway(res.gateway_summary);
     }
 
-    /* Excalidraw Interactive Pan/Zoom + 100x Scale Simulator */
-    function applyExcaliTransform() {
-      const st = document.getElementById('excaliStage');
-      st.style.transform = `translate(${STATE.excali.x}px, ${STATE.excali.y}px) scale(${STATE.excali.scale})`;
+    /* View 6: Excalidraw Board & Scale Simulator */
+    function renderBoardTransform() {
+      document.getElementById('excaliInner').style.transform =
+        `translate(${S.board.x}px, ${S.board.y}px) scale(${S.board.scale})`;
     }
-    function zoomExcali(delta) {
-      STATE.excali.scale = Math.min(1.5, Math.max(0.35, STATE.excali.scale + delta));
-      applyExcaliTransform();
+    function zoomBoard(d) {
+      S.board.scale = Math.min(1.4, Math.max(0.35, S.board.scale + d));
+      renderBoardTransform();
     }
-    function resetExcaliView() {
-      const vp = document.getElementById('excaliViewport');
-      const w = vp.clientWidth || 1000;
-      STATE.excali.scale = Math.min(0.95, (w - 24) / 1520);
-      STATE.excali.x = 12;
-      STATE.excali.y = Math.max(8, (580 - 880 * STATE.excali.scale) / 2);
-      applyExcaliTransform();
+    function fitBoard() {
+      const vp = document.getElementById('excaliVp');
+      const w = vp.clientWidth || 1040;
+      S.board.scale = Math.min(0.92, (w - 24) / 1600);
+      S.board.x = Math.max(12, (w - 1600 * S.board.scale) / 2);
+      S.board.y = Math.max(10, (540 - 860 * S.board.scale) / 2);
+      renderBoardTransform();
     }
-    function initExcaliPanZoom() {
-      const vp = document.getElementById('excaliViewport');
+    function initBoardEvents() {
+      const vp = document.getElementById('excaliVp');
       vp.addEventListener('mousedown', (e) => {
-        if (e.target.closest('.excali-toolbar')) return;
-        STATE.excali.dragging = true;
-        STATE.excali.startX = e.clientX - STATE.excali.x;
-        STATE.excali.startY = e.clientY - STATE.excali.y;
+        if (e.target.closest('.excali-controls')) return;
+        S.board.drag = true;
+        S.board.sx = e.clientX - S.board.x;
+        S.board.sy = e.clientY - S.board.y;
       });
       window.addEventListener('mousemove', (e) => {
-        if (!STATE.excali.dragging) return;
-        STATE.excali.x = e.clientX - STATE.excali.startX;
-        STATE.excali.y = e.clientY - STATE.excali.startY;
-        applyExcaliTransform();
+        if (!S.board.drag) return;
+        S.board.x = e.clientX - S.board.sx;
+        S.board.y = e.clientY - S.board.sy;
+        renderBoardTransform();
       });
-      window.addEventListener('mouseup', () => { STATE.excali.dragging = false; });
+      window.addEventListener('mouseup', () => { S.board.drag = false; });
       vp.addEventListener('wheel', (e) => {
         e.preventDefault();
-        zoomExcali(e.deltaY < 0 ? 0.06 : -0.06);
+        zoomBoard(e.deltaY < 0 ? 0.05 : -0.05);
       }, { passive: false });
     }
 
-    function updateScaleSimulator() {
-      const exp = parseFloat(document.getElementById('scaleSlider').value);
-      const runs = Math.round(Math.pow(10, exp));
-      const spansPerSec = Math.round((runs * 8) / 86400);
-      const naiveCost = runs * 0.0069;
-      const calCost = runs * 0.12 * 0.0000742;
+    function updateSim() {
+      const runs = Math.round(Math.pow(10, parseFloat(document.getElementById('simSlider').value)));
+      const rate = Math.round((runs * 8) / 86400);
+      const frontier = runs * 0.0069;
+      const tiered = runs * 0.12 * 0.0000742;
 
-      document.getElementById('scaleRunsLabel').textContent = `${runs.toLocaleString()} runs / day`;
-      document.getElementById('simNaiveCost').textContent = `$${naiveCost >= 1000 ? Math.round(naiveCost).toLocaleString() : naiveCost.toFixed(0)} / d`;
-      document.getElementById('simCalibratedCost').textContent = `$${calCost.toFixed(2)} / d`;
-      document.getElementById('simSpansPerSec').textContent = `${spansPerSec.toLocaleString()} spans/s`;
+      document.getElementById('simVolTxt').textContent = `${runs.toLocaleString()} runs / day`;
+      document.getElementById('simFrontier').textContent = `$${Math.round(frontier).toLocaleString()}/d`;
+      document.getElementById('simTiered').textContent = `$${tiered.toFixed(2)}/d`;
+      document.getElementById('simRate').textContent = `${rate.toLocaleString()} spans/s`;
 
-      let archNote = '';
+      let msg = '';
       if (runs < 2_500_000) {
-        archNote = '<strong>Regime: Single-Shard Collector Ready.</strong> In-memory trace_id tail-sampler buffer and synchronous regex/entropy scrubbing operate comfortably under 25% CPU.';
+        msg = '<strong>Single-Shard Collector Regime:</strong> In-memory trace_id tail-sampler buffer and streaming PII/entropy scrubber operate well within single-node CPU headroom.';
       } else if (runs < 25_000_000) {
-        archNote = '<strong>Bottleneck Triggered (&gt;2.5M runs/d): Tail-Sampler Affinity.</strong> Random LB splits parent/child spans across collector pods. <em>Fix:</em> Partition Kafka/Kinesis ingress by <code>murmur3(trace_id)</code> onto stateful RocksDB-backed tail-sampler consumers.';
+        msg = '<strong>Stateful Tail-Sampler Affinity Threshold (&gt;2.5M runs/d):</strong> Partition OTLP ingress by <code class="inline-code">murmur3(trace_id)</code> across Kafka shards so parent and child spans co-locate on RocksDB-backed sampler workers.';
       } else {
-        archNote = '<strong>100x Hyper-Scale Regime (&gt;25M runs/d): Scrubber CPU + S3 PUT Amplification.</strong> Cumulative 100K-token re-scrubbing and per-span S3 PUTs saturate I/O. <em>Fix:</em> Rust SIMD incremental turn-delta scrubber + 64 MB Iceberg/Parquet cold-blob row-group compaction.';
+        msg = '<strong>100x Hyper-Scale Regime (&gt;25M runs/d):</strong> Switch to incremental per-turn message-hash scrubbing in SIMD Rust and compact cold S3 payload blobs into 64 MB Apache Iceberg segments to eliminate small-object PUT amplification.';
       }
-      document.getElementById('simBottleneckBox').innerHTML = archNote;
+      document.getElementById('simNotes').innerHTML = msg;
     }
 
-    /* Initial Boot */
-    async function bootWorkbench() {
-      parseHashState();
-      applyThemeAndBrand();
-      initTelemetryCanvas();
-      setupGanttCrosshair();
-      initExcaliPanZoom();
-      updateScaleSimulator();
+    /* Boot */
+    async function boot() {
+      readHash();
+      applyChrome();
+      startSvgTopologyLoop();
+      initWfCursor();
+      initBoardEvents();
+      updateSim();
 
-      const data = await fetch('/api/overview').then(r => r.json());
-      STATE.overview = data;
-      STATE.allTraces = data.traces || [];
+      const ov = await fetch('/api/overview').then(r => r.json());
+      S.overview = ov;
+      S.traces = ov.traces || [];
 
-      // Populate real full-corpus KPIs if available
-      const b = data.benchmarks || {};
+      const b = ov.benchmarks || {};
       const ds = b.datasets_processed || {};
       const hot = b.sdk_hot_path || {};
       const tail = b.tail_sampling_full_corpus || {};
@@ -2165,67 +2152,58 @@
       const duck = b.duckdb_olap_benchmark || {};
 
       if (ds.exgentic_total_runs_processed) {
-        document.getElementById('kpiTotalRuns').textContent = ds.exgentic_total_runs_processed.toLocaleString();
-        document.getElementById('railExgenticRuns').textContent = ds.exgentic_total_runs_processed.toLocaleString() + ' runs';
-        document.getElementById('railParquetSize').textContent = ds.exgentic_parquet_size_mb + ' MB';
-        document.getElementById('topCorpusBadge').textContent =
-          `${ds.exgentic_parquet_size_mb} MB Exgentic (${ds.exgentic_total_runs_processed.toLocaleString()} Runs / ${(ds.exgentic_total_otel_spans_processed || 0).toLocaleString()} Spans)`;
-        document.getElementById('kpiTotalSpansFoot').textContent =
-          `${(ds.exgentic_total_otel_spans_processed || 0).toLocaleString()} OTel spans · ${ds.exgentic_parquet_shards} shards`;
+        document.getElementById('mTotalSpans').textContent = (ds.exgentic_total_otel_spans_processed || 389709).toLocaleString();
+        document.getElementById('mTotalRunsSub').textContent = `${ds.exgentic_total_runs_processed.toLocaleString()} Exgentic runs · ${ds.exgentic_parquet_size_mb} MB Parquet`;
+        document.getElementById('sideRuns').textContent = ds.exgentic_total_runs_processed.toLocaleString() + ' runs';
+        document.getElementById('sideMb').textContent = ds.exgentic_parquet_size_mb + ' MB';
+        document.getElementById('sideSpans').textContent = (ds.exgentic_total_otel_spans_processed || 389709).toLocaleString();
       }
-      if (hot.sdk_on_p99_ms != null) {
-        document.getElementById('kpiHotPath').textContent = hot.sdk_on_p99_ms + ' ms';
-        document.getElementById('topHotPathBadge').textContent = `p99 SDK Overhead: ${hot.sdk_on_p99_ms} ms`;
-      }
-      if (tail.run_volume_reduction_pct != null) {
-        document.getElementById('kpiVolSaved').textContent = tail.run_volume_reduction_pct + '%';
-        document.getElementById('kpiCompression').textContent = (tail.cold_blob_compression_x || 4.5) + 'x';
-        document.getElementById('kpiDedupFoot').textContent =
-          `${tail.cold_blob_dedup_hits || 0} SHA-256 prompt dedup hits`;
+      if (hot.sdk_on_p99_ms != null) document.getElementById('mHotPath').textContent = `${hot.sdk_on_p99_ms.toFixed(2)} ms`;
+      if (tail.streaming_throughput_spans_per_sec) {
+        document.getElementById('mThroughput').textContent = `${(tail.streaming_throughput_spans_per_sec / 1000).toFixed(1)}K/s`;
       }
       if (jAbl.rationale_reflector_v3_kappa != null) {
-        document.getElementById('kpiJudgeKappa').textContent = jAbl.rationale_reflector_v3_kappa.toFixed(3);
+        document.getElementById('mKappa').textContent = `${jAbl.rationale_reflector_v3_kappa.toFixed(3)} κ`;
       }
       if (duck.full_parquet_scan_and_6_benchmark_rollup_ms != null) {
-        document.getElementById('duckdbLatencyBadge').textContent =
-          `DuckDB Scan: ${duck.full_parquet_scan_and_6_benchmark_rollup_ms} ms`;
+        document.getElementById('duckScanLabel').textContent = `DuckDB Scan: ${duck.full_parquet_scan_and_6_benchmark_rollup_ms} ms`;
       }
 
-      const benchRows = duck.by_benchmark || [];
-      document.getElementById('benchmarkTableBody').innerHTML = benchRows.map(r => `
+      document.getElementById('benchBody').innerHTML = (duck.by_benchmark || []).map(r => `
         <tr>
-          <td><strong class="mono">${escHtml(r.benchmark)}</strong></td>
+          <td class="mono" style="color:var(--ink-1); font-weight:500;">${esc(r.benchmark)}</td>
           <td class="mono">${r.runs.toLocaleString()}</td>
-          <td><span class="badge ${r.pass_rate_pct >= 50 ? 'badge-ok' : 'badge-warn'}">${r.pass_rate_pct}%</span></td>
+          <td>
+            <div class="mini-bar-wrap">
+              <div class="mini-bar-bg"><div class="mini-bar-fill" style="width:${r.pass_rate_pct}%"></div></div>
+              <span class="mono">${r.pass_rate_pct}%</span>
+            </div>
+          </td>
           <td class="mono">${r.avg_steps}</td>
           <td class="mono">${r.p95_exec_sec}s</td>
-          <td class="mono">$${Number(r.avg_cost_usd).toFixed(4)}</td>
+          <td class="mono">$${Number(r.avg_cost_usd).toFixed(3)}</td>
         </tr>
       `).join('');
 
-      // Waterfall list & initial trace
-      renderTraceList('all');
-      const initialTrace = STATE.traceId || (STATE.allTraces[0] && STATE.allTraces[0].trace_id);
-      if (initialTrace) loadWaterfall(initialTrace);
+      renderTraceItems('all');
+      const firstTrace = S.traceId || (S.traces[0] && S.traces[0].trace_id);
+      if (firstTrace) openTrace(firstTrace);
 
-      // Replay fixtures & clusters
-      const fxList = (data.replay && data.replay.fixtures) || [];
-      document.getElementById('replayFixtureSelect').innerHTML = fxList.map(f =>
-        `<option value="${escHtml(f.fixture_id)}">${escHtml(f.benchmark)} · ${escHtml(f.run_id.slice(0, 14))} (${f.step_count} steps)</option>`
+      const fxList = (ov.replay && ov.replay.fixtures) || [];
+      document.getElementById('replayFixtureSel').innerHTML = fxList.map(f =>
+        `<option value="${esc(f.fixture_id)}">${esc(f.benchmark)} · ${esc(f.run_id.slice(0, 14))} (${f.step_count} steps)</option>`
       ).join('');
-      if (data.replay && data.replay.sample_diff) renderReplayDiffView(data.replay.sample_diff);
-      if (data.replay && data.replay.clusters) renderClusterScatter(data.replay.clusters);
+      if (ov.replay && ov.replay.sample_diff) renderDiff(ov.replay.sample_diff);
+      if (ov.replay && ov.replay.clusters) drawClusters(ov.replay.clusters);
+      if (ov.judge) renderJudge(ov.judge);
+      if (ov.drift) drawDriftCharts(ov.drift);
+      if (ov.gateway) renderGateway(ov.gateway);
+      document.getElementById('ddlPane').textContent = ov.clickhouse_ddl || '';
 
-      // Judge, Drift, Gateway, DDL
-      if (data.judge) renderJudgeStudio(data.judge);
-      if (data.drift) renderDriftCharts(data.drift);
-      if (data.gateway) renderGatewaySummary(data.gateway);
-      document.getElementById('clickhouseDdlBox').textContent = data.clickhouse_ddl || '';
-
-      switchTab(STATE.tab);
+      switchTab(S.tab);
     }
 
-    bootWorkbench();
+    boot();
   </script>
 </body>
 </html>
