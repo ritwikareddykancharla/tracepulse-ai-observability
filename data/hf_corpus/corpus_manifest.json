@@ -1,0 +1,19 @@
+{
+  "exgentic_agent_llm_traces_v2": {
+    "hf_repo": "Exgentic/agent-llm-traces-v2",
+    "total_upstream_rows": 10056,
+    "sampled_runs": 11,
+    "sampled_spans": 243
+  },
+  "ibm_lmcache_otel": {
+    "hf_repo": "ibm-research/lmcache-agentic-traces_Otel",
+    "total_upstream_rows": 767,
+    "sampled_traces": 32,
+    "sampled_spans": 585
+  },
+  "sammshen_lmcache_timing": {
+    "hf_repo": "sammshen/lmcache-agentic-traces",
+    "total_upstream_rows": 24880,
+    "sampled_turns": 80
+  }
+}

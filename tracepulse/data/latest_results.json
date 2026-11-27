@@ -1,0 +1,174 @@
+{
+  "generated_at_utc": "2026-11-27T22:52:10Z",
+  "datasets_processed": {
+    "exgentic_dataset": "Exgentic/agent-llm-traces-v2",
+    "exgentic_parquet_shards": 9,
+    "exgentic_parquet_size_mb": 231.71,
+    "exgentic_total_runs_processed": 10056,
+    "exgentic_succeeded_runs": 5829,
+    "exgentic_failed_runs": 4227,
+    "exgentic_total_otel_spans_processed": 389709,
+    "exgentic_total_tokens": 10949867591,
+    "exgentic_total_agent_cost_usd": 13497.83,
+    "ibm_otel_dataset": "ibm-research/lmcache-agentic-traces_Otel",
+    "ibm_otel_upstream_traces": 767,
+    "ibm_otel_sampled_trees": 75,
+    "sammshen_dataset": "sammshen/lmcache-agentic-traces",
+    "sammshen_stats": {
+      "sampled_turns": 320,
+      "upstream_total_turns": 24880,
+      "median_pre_gap_sec": 0.708,
+      "p95_pre_gap_sec": 4.566
+    },
+    "lambda_seed_bundle_kb": 66.5
+  },
+  "duckdb_olap_benchmark": {
+    "full_parquet_scan_and_6_benchmark_rollup_ms": 186.23,
+    "by_benchmark": [
+      {
+        "benchmark": "swebench",
+        "runs": 1959,
+        "pass_rate_pct": 92.0,
+        "avg_steps": 40.7,
+        "avg_cost_usd": 1.5784,
+        "p95_exec_sec": 2632.3
+      },
+      {
+        "benchmark": "browsecompplus",
+        "runs": 1948,
+        "pass_rate_pct": 43.3,
+        "avg_steps": 19.2,
+        "avg_cost_usd": 1.8906,
+        "p95_exec_sec": 1998.8
+      },
+      {
+        "benchmark": "tau2_retail",
+        "runs": 1848,
+        "pass_rate_pct": 63.6,
+        "avg_steps": 10.3,
+        "avg_cost_usd": 0.2679,
+        "p95_exec_sec": 332.8
+      },
+      {
+        "benchmark": "tau2_telecom",
+        "runs": 1844,
+        "pass_rate_pct": 61.4,
+        "avg_steps": 13.0,
+        "avg_cost_usd": 0.4456,
+        "p95_exec_sec": 622.8
+      },
+      {
+        "benchmark": "appworld",
+        "runs": 1500,
+        "pass_rate_pct": 24.8,
+        "avg_steps": 30.2,
+        "avg_cost_usd": 3.4301,
+        "p95_exec_sec": 3563.1
+      },
+      {
+        "benchmark": "tau2_airline",
+        "runs": 957,
+        "pass_rate_pct": 52.6,
+        "avg_steps": 10.7,
+        "avg_cost_usd": 0.2727,
+        "p95_exec_sec": 317.9
+      }
+    ],
+    "by_model": [
+      {
+        "model": "DeepSeek-V3.2",
+        "runs": 2299,
+        "pass_rate_pct": 45.5,
+        "avg_tokens": 880189,
+        "avg_cost_usd": 0.1879
+      },
+      {
+        "model": "Kimi-K2.5",
+        "runs": 2285,
+        "pass_rate_pct": 38.5,
+        "avg_tokens": 654511,
+        "avg_cost_usd": 0.3792
+      },
+      {
+        "model": "gpt-5.2-2025-12-11",
+        "runs": 2124,
+        "pass_rate_pct": 68.5,
+        "avg_tokens": 551741,
+        "avg_cost_usd": 0.3022
+      },
+      {
+        "model": "claude-opus-4-5",
+        "runs": 1920,
+        "pass_rate_pct": 75.7,
+        "avg_tokens": 2435078,
+        "avg_cost_usd": 4.596
+      },
+      {
+        "model": "gemini-3-pro-preview",
+        "runs": 1428,
+        "pass_rate_pct": 69.7,
+        "avg_tokens": 1108896,
+        "avg_cost_usd": 1.9141
+      }
+    ]
+  },
+  "sdk_hot_path": {
+    "iterations": 2000,
+    "sdk_off_p99_ms": 0.0002,
+    "sdk_on_p50_ms": 0.0079,
+    "sdk_on_p95_ms": 0.0103,
+    "sdk_on_p99_ms": 0.0179,
+    "net_p99_overhead_ms": 0.0177,
+    "collector_503_outage_p99_ms": 0.0125,
+    "meets_sub_2ms_p99_slo": true,
+    "priority_shedding_dropped_ok_spans": 1488,
+    "priority_shedding_dropped_error_spans": 0
+  },
+  "tail_sampling_full_corpus": {
+    "evaluated_runs": 10056,
+    "evaluated_spans": 389709,
+    "retained_runs": 5192,
+    "retained_anomaly_runs_100pct": 4987,
+    "retained_healthy_baseline_runs_5pct": 205,
+    "dropped_healthy_runs": 4864,
+    "retained_spans": 258833,
+    "run_volume_reduction_pct": 48.37,
+    "anomaly_recall_pct": 100.0,
+    "streaming_throughput_spans_per_sec": 223201,
+    "cold_blob_compression_x": 2.41,
+    "cold_blob_dedup_hits": 26,
+    "inline_pii_redactions_verified": 121
+  },
+  "drift_and_calibration": {
+    "context_token_psi": 6.8073,
+    "context_token_severity": "CRITICAL_DRIFT",
+    "execution_latency_ks_d": 0.706,
+    "execution_latency_ks_p": 0.0,
+    "confidence_ece_10bin": 0.3423
+  },
+  "judge_reflector_ablation": {
+    "golden_set_size": 60,
+    "likert_1_5_kappa": 0.5333,
+    "seed_v1_kappa": 0.6333,
+    "binary_label_only_kappa": 0.7,
+    "rationale_reflector_v2_kappa": 0.7667,
+    "rationale_reflector_v3_kappa": 0.9,
+    "kappa_lift_over_binary_labels": 0.2,
+    "kappa_lift_over_likert": 0.3667,
+    "v3_fpr": 0.0667,
+    "v3_fnr": 0.0333
+  },
+  "live_bedrock_verification": {
+    "live_bedrock": true,
+    "judge_model": "us.amazon.nova-micro-v1:0",
+    "judge_latency_ms": 1441.8,
+    "judge_tokens": {
+      "input": 259,
+      "output": 58
+    },
+    "judge_raw_json": "{\n  \"verdict\": \"PASS\",\n  \"confidence\": 0.95,\n  \"violated_criterion\": \"none\",\n  \"rationale\": \"The agent performed a get_order_details call before the refund_order call, ensuring eligibility verification.\"\n}",
+    "reflector_model": "us.amazon.nova-lite-v1:0",
+    "reflector_latency_ms": 980.0,
+    "reflector_patch_json": "```json\n{\n  \"proposed_clause\": \"- Enforce sequential read-before-write verification: mutating tools (refund, cancel, patch, transfer) MUST execute a state lookup tool span immediately prior to any mutating action.\",\n  \"target_criterion\": \"read-before-write verification\",\n  \"expected_impact\": \"Ensures that all mutating actions are preceded by a state lookup, reducing the risk of unauthorized or incorrect modifications.\"\n}\n```"
+  }
+}

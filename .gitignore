@@ -1,0 +1,26 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Raw full-scale Hugging Face Parquet shards (~250 MB+ local benchmark input)
+data/hf_parquet/
+data/blobs/
+*.db
+*.db-shm
+*.db-wal
+
+# AWS Lambda build artifacts
+.aws-build/
+lambda_bundle.zip
+
+# OS / Editor
+.DS_Store
+node_modules/

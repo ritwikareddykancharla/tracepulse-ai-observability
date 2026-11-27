@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tracepulse"
+version = "1.0.0"
+description = "Unified AI & ML Observability Platform: OTel gen_ai.* SDK, Tail-Based Sampling Collector, Hybrid Hot/Cold Store, Deterministic Mock-MCP Trajectory Replay, and Self-Calibrating Judge Lifecycle."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Ritwika Reddy Kancharla" }]
+dependencies = []
+
+[project.scripts]
+tracepulse = "tracepulse.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tracepulse*"]

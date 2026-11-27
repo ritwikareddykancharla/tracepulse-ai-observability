@@ -1,0 +1,36 @@
+name: AI Observability & Trajectory Regression Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  otel-contract-and-replay-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node 20 (TypeScript SDK Check)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run Python Unit & Backpressure Suite
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Run TypeScript AsyncLocalStorage Ring-Buffer Suite
+        run: node packages/sdk-ts/test_sdk.mjs
+
+      - name: Run Deterministic Mock-MCP Trajectory Replay CI Gate
+        run: python3 -m tracepulse.cli replay-ci --limit 10
+
+      - name: Verify Self-Calibrating Judge Alignment (Kappa >= 0.80)
+        run: python3 -m tracepulse.cli calibrate-judge
